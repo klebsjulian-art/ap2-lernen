@@ -11647,6 +11647,921 @@
       "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
     },
     {
+      "id": "re-013",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "multiple",
+      "text": "Aus welchen Gliedern besteht ein einfacher Regelkreis?",
+      "options": [
+        "Ein Zeitglied, das den Regler regelmäßig abschaltet",
+        "Regler, Stellglied, Regelstrecke und Messeinrichtung",
+        "Ein Speicher, der den letzten Sollwert dauerhaft festhält",
+        "Vergleichsstelle, an der Sollwert und Istwert verglichen werden"
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Die Messeinrichtung erfasst die Regelgröße, die Vergleichsstelle bildet e = w - x, der Regler bildet daraus die Stellgröße, das Stellglied wirkt auf die Strecke. Durch die Rückführung ist der Wirkungskreis geschlossen.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-014",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "In einer Füllstandsregelung wird ein Zulaufventil verstellt, um den Füllstand im Tank auf 2 m zu halten. Was ist die Stellgröße?",
+      "options": [
+        "Die Öffnung des Zulaufventils",
+        "Der Sollwert von 2 m",
+        "Der Füllstand im Tank",
+        "Der Ablauf durch einen Verbraucher"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Stellgröße y: Ventilöffnung. Regelgröße x: Füllstand. Führungsgröße w: 2 m. Störgröße z: z. B. schwankende Entnahme.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-015",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Bei der Drehzahlregelung eines Förderbandantriebs: Was ist eine typische Störgröße?",
+      "options": [
+        "Eine schwankende Beladung des Bands (Lastmoment)",
+        "Der Drehzahlsollwert",
+        "Die Ausgangsfrequenz des Umrichters",
+        "Die gemessene Drehzahl"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Mehr Last bremst den Motor, die Drehzahl würde sinken. Der Drehzahlregler erkennt die Abweichung und erhöht das Moment.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-016",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Warum spricht man im Regelkreis von negativer Rückführung (Gegenkopplung)?",
+      "options": [
+        "Weil die Regelung schlecht funktioniert",
+        "Der Istwert wird vom Sollwert abgezogen, sodass der Regler einer Abweichung entgegenwirkt",
+        "Weil der Sensor negative Spannung liefert",
+        "Weil der Regler nur negative Zahlen verarbeitet"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ist die Temperatur zu hoch, wird e negativ und die Heizleistung sinkt. Eine positive Rückführung würde die Abweichung verstärken und den Kreis instabil machen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-017",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was kennzeichnet eine Regelstrecke mit Ausgleich?",
+      "options": [
+        "Die Regelgröße ändert sich nie",
+        "Die Strecke hat keinen Ausgang",
+        "Nach einer Änderung der Stellgröße stellt sich die Regelgröße auf einen neuen festen Wert (Beharrungszustand) ein",
+        "Die Regelgröße ändert sich nach einer Stellgrößenänderung unbegrenzt weiter"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Beispiel: Ein Raum mit Heizkörper erreicht bei konstanter Heizleistung eine neue, stabile Temperatur, weil Wärme nach außen abfließt. Ein Tank ohne Abfluss hat dagegen keinen Ausgleich.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-018",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Die Heizleistung eines Ofens wird von 10 % auf 20 % erhöht, die Temperatur steigt im Beharrungszustand von 50 °C auf 80 °C. Wie groß ist der Proportionalbeiwert der Strecke Ks?",
+      "options": [
+        "3 K pro %",
+        "0,33 K pro %",
+        "30 K pro %",
+        "4 K pro %"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ks = Δx / Δy = (80 - 50) K / (20 - 10) % = 30 K / 10 % = 3 K/%. Ks beschreibt die Verstärkung der Strecke.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-019",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was beschreiben Verzugszeit Tu und Ausgleichszeit Tg bei der Sprungantwort einer Strecke höherer Ordnung?",
+      "options": [
+        "Sie beschreiben die Totzeit des Sensors",
+        "Sie geben die Einschaltdauer der Heizung an",
+        "Sie sind die Zeitkonstanten des Reglers",
+        "Sie werden über die Wendetangente ermittelt und beschreiben, wie gut sich die Strecke regeln lässt"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Die Wendetangente schneidet die Zeitachse nach Tu und den Endwert nach Tu + Tg. Je kleiner das Verhältnis Tu / Tg, desto leichter ist die Strecke zu regeln.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-020",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Wie gut lässt sich eine Strecke mit Tu / Tg kleiner als 0,1 regeln?",
+      "options": [
+        "Schlecht",
+        "Gut",
+        "Nur mit einem Zweipunktregler",
+        "Gar nicht"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Faustregel: Tu/Tg < 0,1 gut regelbar, 0,1 bis 0,3 noch regelbar, > 0,3 schwer regelbar. Große Verzugszeiten wirken ähnlich wie Totzeiten.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-021",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Wie kann man aus der Sprungantwort einer PT1-Strecke die Zeitkonstante T grafisch ermitteln?",
+      "options": [
+        "Der Abstand zwischen zwei Messpunkten",
+        "Die Tangente im Anfangspunkt schneidet die Linie des Endwerts nach der Zeit T",
+        "Die Zeit, bis der Endwert vollständig erreicht ist",
+        "Die Zeit bis 50 % des Endwerts"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Alternativ liest man die Zeit ab, nach der 63 % des Endwerts erreicht sind. Beide Methoden ergeben T.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-022",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Welcher Anteil des Endwerts ist bei einer PT1-Strecke nach drei Zeitkonstanten erreicht?",
+      "options": [
+        "100 %",
+        "ca. 63 %",
+        "ca. 86 %",
+        "ca. 95 %"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Nach 1 T: 63 %, 2 T: 86 %, 3 T: 95 %, 5 T: über 99 %.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-023",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Wie reagiert ein reiner I-Regler auf eine konstante Regeldifferenz?",
+      "options": [
+        "Er schaltet nur ein und aus",
+        "Er reagiert gar nicht",
+        "Seine Stellgröße springt einmal und bleibt dann konstant",
+        "Seine Stellgröße ändert sich stetig weiter, solange die Regeldifferenz besteht"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Der I-Regler integriert die Regeldifferenz. Erst bei e = 0 bleibt die Stellgröße stehen. So beseitigt er bleibende Abweichungen, reagiert aber langsam.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-024",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was gibt die Nachstellzeit Tn eines PI-Reglers an?",
+      "options": [
+        "Die Zeit, nach der der I-Anteil bei einem Sprung der Regeldifferenz die gleiche Stellgrößenänderung bewirkt hat wie der P-Anteil",
+        "Die Zeit bis zum Abschalten des Reglers",
+        "Die Totzeit der Strecke",
+        "Die Abtastzeit der SPS"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Je kleiner Tn, desto stärker wirkt der I-Anteil. Eine zu kleine Nachstellzeit führt zu Überschwingen.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-025",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was beschreibt die Vorhaltzeit Tv eines PD- bzw. PID-Reglers?",
+      "options": [
+        "Die Ausregelzeit",
+        "Die Stärke des D-Anteils: Um diese Zeit eilt die Reaktion des Reglers bei einer gleichmäßig ansteigenden Regeldifferenz einem reinen P-Regler voraus",
+        "Die Zeit bis zum Einschalten",
+        "Die Nachstellzeit des I-Anteils"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Der D-Anteil reagiert auf die Änderungsgeschwindigkeit. Er dämpft und beschleunigt die Regelung, verstärkt aber Messrauschen.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-026",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was passiert in der Regel, wenn die Verstärkung Kp eines Reglers zu groß gewählt wird?",
+      "options": [
+        "Die Regelgröße bleibt konstant",
+        "Der Regelkreis schwingt stark oder wird instabil",
+        "Der Regler schaltet ab",
+        "Der Regelkreis wird sehr träge"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Eine größere Verstärkung macht die Regelung schneller und verringert die bleibende Abweichung beim P-Regler, aber ab einem bestimmten Wert beginnt der Kreis zu schwingen.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-027",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Wie verändert sich die bleibende Regelabweichung eines P-Reglers an einer Strecke mit Ausgleich, wenn Kp vergrößert wird?",
+      "options": [
+        "Sie wird kleiner, verschwindet aber nicht vollständig",
+        "Sie wird größer",
+        "Sie verschwindet vollständig",
+        "Sie bleibt gleich"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Je höher Kp, desto kleiner muss e sein, um die nötige Stellgröße zu erzeugen. Ganz verschwindet die Abweichung nur mit I-Anteil, und zu hohes Kp führt zu Schwingungen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-028",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was ist der Proportionalbereich Xp eines Reglers mit Kp = 2?",
+      "options": [
+        "20 %",
+        "50 %",
+        "2 %",
+        "200 %"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Xp = 100 % / Kp. Er gibt an, um wie viel Prozent sich die Regeldifferenz ändern muss, damit die Stellgröße den ganzen Bereich durchläuft. Kp = 2 bedeutet Xp = 50 %.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-029",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Welche Reglerstruktur wird für Temperaturregelungen von Öfen in der Praxis meist eingesetzt?",
+      "options": [
+        "PI- oder PID-Regler",
+        "Reiner D-Regler",
+        "Reiner I-Regler ohne P-Anteil",
+        "Gar kein Regler"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Der P-Anteil sorgt für schnelle Reaktion, der I-Anteil beseitigt die bleibende Abweichung, der D-Anteil kann Überschwingen bei trägen Strecken verringern. Einfache Anwendungen kommen auch mit Zweipunktreglern aus.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-030",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was unterscheidet stetige von unstetigen Reglern?",
+      "options": [
+        "Unstetige Regler haben keine Rückführung",
+        "Es gibt keinen Unterschied",
+        "Stetige Regler arbeiten nur mit Druckluft",
+        "Stetige Regler können jeden Wert der Stellgröße im Stellbereich ausgeben, unstetige nur wenige Stufen wie Ein/Aus"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Beispiele: PID-Regler mit 0 bis 10 V Ausgang sind stetig, Zwei- und Dreipunktregler unstetig. Unstetige Regler sind einfach und billig, die Regelgröße schwankt aber.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-031",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Wofür wird ein Dreipunktregler typischerweise eingesetzt?",
+      "options": [
+        "Zum Ansteuern eines Stellmotors mit den Zuständen Auf, Halt, Zu oder für Heizen, Aus, Kühlen",
+        "Nur zum Ein- und Ausschalten einer Lampe",
+        "Für die Steuerung von drei Motoren",
+        "Für drei verschiedene Sollwerte gleichzeitig"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Der Dreipunktregler hat zwischen den Schaltzuständen eine neutrale Zone. So wird ein ständiges Hin- und Herschalten vermieden.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-032",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was passiert bei einem Zweipunktregler, wenn die Schaltdifferenz verkleinert wird?",
+      "options": [
+        "Nichts ändert sich",
+        "Die Regelgröße schwankt weniger, aber das Stellglied schaltet häufiger",
+        "Der Regler schaltet seltener",
+        "Die Regelgröße schwankt stärker"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Häufiges Schalten belastet Schütze und Relais. Deshalb wählt man einen Kompromiss oder verwendet elektronische Schalter (Halbleiterrelais).",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-033",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Wann muss die Wirkungsrichtung eines Reglers umgekehrt (invers) eingestellt werden?",
+      "options": [
+        "Bei jeder Heizungsregelung",
+        "Wenn eine größere Stellgröße die Regelgröße verkleinert, z. B. mehr Kühlleistung senkt die Temperatur",
+        "Wenn der Sollwert negativ ist",
+        "Nie"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Bei einer Heizung steigt x mit y, bei einer Kühlung sinkt x mit steigendem y. Wäre die Wirkungsrichtung falsch, würde der Regler die Abweichung vergrößern statt verkleinern.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-034",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "multiple",
+      "text": "Mit welchen Kennwerten beschreibt man die Güte einer Regelung nach einem Sollwertsprung?",
+      "options": [
+        "Anregelzeit und Ausregelzeit",
+        "Farbe des Reglergehäuses",
+        "Überschwingweite",
+        "Bleibende Regelabweichung"
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ],
+      "explanation": "Eine gute Regelung erreicht den Sollwert schnell, schwingt wenig über und bleibt dann genau. Diese Ziele widersprechen sich teilweise, deshalb ist die Reglereinstellung ein Kompromiss.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-035",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was ist die Ausregelzeit?",
+      "options": [
+        "Die Zeit, bis der Regler eingeschaltet ist",
+        "Die Zeit bis zum ersten Erreichen des Sollwerts",
+        "Die Zeit zwischen zwei Abtastungen",
+        "Die Zeit, bis die Regelgröße nach einer Änderung dauerhaft innerhalb eines Toleranzbands um den Sollwert bleibt"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Die Anregelzeit endet beim ersten Eintritt ins Toleranzband, die Ausregelzeit erst, wenn das Band nicht mehr verlassen wird.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-036",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was unterscheidet Führungsverhalten und Störverhalten eines Regelkreises?",
+      "options": [
+        "Beide beschreiben die Reaktion auf eine Sollwertänderung",
+        "Führungsverhalten: Reaktion auf eine Sollwertänderung; Störverhalten: Reaktion auf eine Störgröße",
+        "Führungsverhalten betrifft nur Handbetrieb",
+        "Störverhalten beschreibt nur Sensorfehler"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Viele Regelkreise müssen vor allem Störungen ausregeln (z. B. Drehzahl bei Laständerung), andere vor allem Sollwerten folgen (z. B. Positionierung). Die Einstellung wird danach ausgerichtet.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-037",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Woran erkennt man einen instabilen Regelkreis?",
+      "options": [
+        "Die Regelgröße erreicht den Sollwert ohne Überschwingen",
+        "Die Regelgröße schwingt mit zunehmender Amplitude",
+        "Die Regelgröße bleibt etwas unter dem Sollwert",
+        "Der Regler reagiert langsam"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Instabile Regelkreise schwingen sich auf, bis Stellgrößen- oder Anlagengrenzen erreicht sind. Abhilfe: Verstärkung verringern, Nachstellzeit vergrößern oder Totzeiten verkleinern.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-038",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was ist eine Kaskadenregelung?",
+      "options": [
+        "Ein Regler ohne Messung",
+        "Eine Regelung mit nur einem Zweipunktregler",
+        "Ein äußerer Regler gibt den Sollwert für einen schnelleren inneren Regelkreis vor, z. B. Lage, Drehzahl, Strom",
+        "Mehrere gleiche Regler, die parallel dieselbe Größe regeln"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Der innere Kreis regelt Störungen schnell aus, bevor sie sich auf die äußere Größe auswirken. Typisch bei Servoantrieben und Temperaturregelungen mit Vorlauftemperatur.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-039",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was versteht man unter einer Störgrößenaufschaltung?",
+      "options": [
+        "Die Störgröße wird vom Sollwert abgezogen",
+        "Der Regler wird bei Störungen abgeschaltet",
+        "Eine messbare Störgröße wird direkt auf die Stellgröße geschaltet, damit der Regler reagiert, bevor sich die Regelgröße ändert",
+        "Eine Alarmmeldung bei Störungen"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Beispiel: Bei einer Heizung wird die Außentemperatur gemessen und vorausschauend berücksichtigt. Die Regelung muss dann nur noch kleine Restabweichungen ausgleichen.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-040",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was bewirkt eine Anti-Windup-Funktion in einem PI-Regler?",
+      "options": [
+        "Sie verhindert das Einschalten des Reglers",
+        "Sie erhöht die Verstärkung",
+        "Sie schaltet den D-Anteil ein",
+        "Sie verhindert, dass der I-Anteil weiter aufintegriert, wenn die Stellgröße bereits an ihrer Grenze ist"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Ohne Anti-Windup baut sich bei begrenzter Stellgröße (z. B. Ventil 100 % offen) ein großer I-Wert auf. Wenn die Regelgröße den Sollwert erreicht, muss dieser erst wieder abgebaut werden, es kommt zu starkem Überschwingen.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-041",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was bedeutet stoßfreie Umschaltung zwischen Hand- und Automatikbetrieb eines Reglers?",
+      "options": [
+        "Der Regler wird beim Umschalten abgeschaltet",
+        "Beim Umschalten springt die Stellgröße nicht, der Regler übernimmt den aktuellen Wert",
+        "Die Stellgröße springt auf 100 %",
+        "Der Sollwert wird gelöscht"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ein Sprung der Stellgröße kann die Anlage stören oder beschädigen, z. B. bei einem plötzlich ganz geöffneten Ventil.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-042",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Wie geht die Einstellmethode nach Ziegler-Nichols (Schwingungsversuch) grundsätzlich vor?",
+      "options": [
+        "Die Parameter werden vom Typenschild der Strecke abgelesen",
+        "Der Regler wird zufällig eingestellt",
+        "Der Regler wird als P-Regler betrieben und Kp erhöht, bis der Kreis gleichmäßig schwingt; aus kritischer Verstärkung und Periodendauer werden die Parameter berechnet",
+        "Der Regler wird mit maximalem I-Anteil gestartet"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Das Verfahren ist einfach, bringt die Anlage aber an die Stabilitätsgrenze und ist deshalb nicht für jede Anlage geeignet. Alternativen sind Verfahren anhand der Sprungantwort oder die Selbstoptimierung moderner Regler.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-043",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Warum muss ein PID-Regler in einer SPS mit konstanter Abtastzeit aufgerufen werden, z. B. in einem Weckalarm-Baustein?",
+      "options": [
+        "Damit der Regler weniger Speicher braucht",
+        "Weil die SPS sonst in STOP geht",
+        "Das ist nicht nötig",
+        "Weil I- und D-Anteil zeitabhängig berechnet werden; schwankende Aufrufzeiten verfälschen das Regelverhalten"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Die Zykluszeit des Hauptprogramms schwankt je nach Programmzweig. Ein zeitgesteuerter Aufruf sorgt für gleichmäßige Abstände. Die Abtastzeit muss deutlich kleiner sein als die Zeitkonstanten der Strecke.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-044",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was passiert, wenn der Messfühler einer Temperaturregelung falsch montiert ist und einen zu niedrigen Wert misst?",
+      "options": [
+        "Nichts, der Regler gleicht das aus",
+        "Der Regler erkennt den Fehler automatisch",
+        "Die Temperatur ist dann zu niedrig",
+        "Der Regler hält den falschen Messwert auf dem Sollwert, die tatsächliche Temperatur ist zu hoch"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Ein Regler ist nur so gut wie seine Messung. Fühler müssen richtig platziert, gut angekoppelt und regelmäßig kontrolliert werden.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-045",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Warum sollte ein Messfühler möglichst nahe am Stellglied bzw. an der Wirkstelle sitzen?",
+      "options": [
+        "Damit die Totzeit zwischen Stelleingriff und Messung klein ist und die Regelung stabil und schnell arbeitet",
+        "Damit er weniger kostet",
+        "Damit er wärmer wird",
+        "Die Lage spielt keine Rolle"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Jede Totzeit zwingt dazu, den Regler vorsichtiger einzustellen. Der Fühler muss aber die Größe messen, auf die es ankommt, z. B. die Temperatur im Produkt und nicht direkt am Heizelement.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-046",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Ein Druckregelventil in der Pneumatik hält den Ausgangsdruck konstant, ohne Strom zu benötigen. Wie nennt man eine solche Regeleinrichtung?",
+      "options": [
+        "Kaskadenregler",
+        "Zweipunktregler mit SPS",
+        "Digitaler Regler",
+        "Regler ohne Hilfsenergie"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Die Messgröße (Druck) liefert selbst die Energie zum Verstellen. Weitere Beispiele: Thermostatventil am Heizkörper, Schwimmerventil im Spülkasten.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-047",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Ein P-Regler regelt die Position einer Achse (Strecke mit Integralverhalten). Was gilt für die Regelabweichung nach einer Sollwertänderung ohne Störgröße?",
+      "options": [
+        "Die Achse fährt unbegrenzt weiter",
+        "Es bleibt immer eine Abweichung",
+        "Sie wird zu null, weil die Strecke selbst integriert",
+        "Die Achse bewegt sich nicht"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Solange eine Abweichung besteht, gibt der P-Regler eine Drehzahl vor und die Position ändert sich weiter, bis e = 0 ist. Bei einer konstanten Störung, z. B. Schwerkraft an einer senkrechten Achse, kann dagegen eine Abweichung bleiben.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-048",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was versteht man unter einer Sollwertrampe?",
+      "options": [
+        "Ein Sollwert, der immer gleich bleibt",
+        "Ein Fehler im Regler",
+        "Eine mechanische Rampe für Werkstücke",
+        "Der Sollwert wird nicht sprungartig, sondern mit begrenzter Änderungsgeschwindigkeit auf den neuen Wert geführt"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Rampen verhindern große Stellgrößensprünge, Überschwingen und mechanische Belastungen, z. B. beim Anfahren eines Ofens oder Antriebs.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-049",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Warum braucht eine Anlage zusätzlich zur Temperaturregelung einen unabhängigen Übertemperaturschutz (Temperaturbegrenzer)?",
+      "options": [
+        "Das ist nicht nötig",
+        "Weil bei einem Fehler im Regelkreis (z. B. defekter Fühler oder verschweißtes Schütz) die Temperatur sonst unkontrolliert steigen könnte",
+        "Weil der Regler sonst zu langsam ist",
+        "Weil die SPS keine Temperaturen kennt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Regelung und Sicherheitsabschaltung werden getrennt ausgeführt. Der Begrenzer schaltet mit eigenem Fühler ab und muss von Hand zurückgesetzt werden.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-050",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Wie wird die Vergleichsstelle im Signalflussplan eines Regelkreises dargestellt?",
+      "options": [
+        "Als Kreis, an dem Sollwert und Istwert mit Vorzeichen (+ und -) zusammengeführt werden",
+        "Als Rechteck mit einem I",
+        "Als gestrichelte Linie",
+        "Als Dreieck"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Im Signalflussplan werden Übertragungsglieder als Blöcke gezeichnet, Signale als Pfeile, Additions- und Vergleichsstellen als Kreise.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-051",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was ist der Stellbereich eines Stellglieds?",
+      "options": [
+        "Der Bereich, in dem sich die Stellgröße bewegen kann, z. B. Ventil 0 bis 100 % offen",
+        "Der Messbereich des Sensors",
+        "Die Entfernung zwischen Regler und Strecke",
+        "Die Anzahl der Regler"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Ist das Stellglied zu klein dimensioniert, erreicht es seine Grenze, bevor der Sollwert erreicht ist. Dann kann der Regler die Abweichung nicht ausregeln.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-052",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Warum werden Regelgrößen in Reglerbausteinen oft in Prozent des Messbereichs verarbeitet?",
+      "options": [
+        "Weil Prozentwerte nie negativ sind",
+        "Weil SPS keine Einheiten kennen",
+        "Damit Reglerparameter unabhängig von Einheit und Messbereich einheitlich eingestellt werden können",
+        "Weil Prozent genauer sind"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Normierte Werte machen Regler vergleichbar. Die Umrechnung in physikalische Einheiten erfolgt bei der Anzeige.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-053",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was bewirkt bei einer Regelstrecke mit großer Totzeit eine hohe Reglerverstärkung?",
+      "options": [
+        "Die Regelung wird sehr stabil",
+        "Die Regelgröße bleibt konstant",
+        "Der Regelkreis neigt zum Schwingen, weil der Regler auf eine Wirkung reagiert, die noch gar nicht gemessen werden kann",
+        "Die Totzeit verschwindet"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Der Regler sieht seine eigene Wirkung erst nach der Totzeit und stellt bis dahin weiter nach. Totzeitstrecken werden deshalb vorsichtig eingestellt oder mit speziellen Verfahren geregelt.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-054",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Welches Beispiel ist eine Steuerung und keine Regelung?",
+      "options": [
+        "Ein Tempomat im Auto",
+        "Eine Ampel, die nach festem Zeitplan umschaltet",
+        "Ein Druckregelventil",
+        "Ein Thermostat, der die Raumtemperatur hält"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Die Ampel misst nicht, ob sich der Verkehr tatsächlich verändert, sie läuft nach Programm ab. Bei den anderen Beispielen wird die Ausgangsgröße gemessen und zurückgeführt.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-055",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Welches Verhalten hat die Strecke „Wasserkocher mit konstanter Heizleistung, ohne Wärmeverluste“ bezüglich der Wassertemperatur (bis zum Sieden)?",
+      "options": [
+        "Proportionalverhalten ohne Verzögerung",
+        "Integralverhalten: Die Temperatur steigt bei konstanter Leistung gleichmäßig an",
+        "Die Temperatur bleibt konstant",
+        "Totzeitverhalten allein"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Ohne Wärmeverlust wird die zugeführte Energie aufsummiert, die Temperatur steigt linear. Mit Wärmeverlusten würde sich ein Beharrungswert einstellen (Strecke mit Ausgleich).",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-056",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Ein Regler gibt eine Stellgröße von 0 bis 100 % als Analogsignal 4 bis 20 mA aus. Welcher Strom entspricht 50 %?",
+      "options": [
+        "16 mA",
+        "12 mA",
+        "10 mA",
+        "8 mA"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "4 mA + 50 % · 16 mA = 4 mA + 8 mA = 12 mA.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-057",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Welche Aufgabe hat der D-Anteil bei einer Drehzahlregelung mit verrauschtem Messsignal?",
+      "options": [
+        "Er hat keine Wirkung",
+        "Er beseitigt das Rauschen vollständig",
+        "Er ist bei Rauschen immer zwingend notwendig",
+        "Er kann das Rauschen verstärken und unruhige Stellgrößen erzeugen, deshalb wird er oft gefiltert oder weggelassen"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Der D-Anteil bildet die Ableitung. Schnelle, kleine Schwankungen im Messsignal haben große Ableitungen. In der Praxis wird ein verzögerter D-Anteil (DT1) verwendet.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-058",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was ist bei einer Temperaturregelung mit Zweipunktregler das Stellglied, wenn eine elektrische Heizung über ein Schütz geschaltet wird?",
+      "options": [
+        "Der Temperaturfühler",
+        "Der Ofen",
+        "Der Sollwertsteller",
+        "Das Schütz"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Der Regler gibt das Schaltsignal, das Schütz schaltet die Heizleistung. Bei sehr häufigem Schalten werden statt Schützen Halbleiterrelais eingesetzt.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-059",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Bei einer Raumtemperaturregelung wird ein Fenster geöffnet. Wie reagiert ein gut eingestellter PI-Regler?",
+      "options": [
+        "Der Regler schaltet ab",
+        "Der Regler senkt die Heizleistung",
+        "Die Temperatur bleibt dauerhaft niedriger",
+        "Die Temperatur sinkt kurz, der Regler erhöht die Heizleistung und bringt die Temperatur wieder auf den Sollwert"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Das offene Fenster ist eine Störgröße. Der P-Anteil reagiert sofort, der I-Anteil sorgt dafür, dass am Ende keine Abweichung bleibt, solange die Heizleistung ausreicht.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-060",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "single",
+      "text": "Was misst die Messeinrichtung in einem Regelkreis?",
+      "options": [
+        "Die Regelgröße (Istwert)",
+        "Die Führungsgröße",
+        "Die Netzspannung",
+        "Die Stellgröße des Reglers"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Die Messeinrichtung erfasst x und führt es zur Vergleichsstelle zurück. In der Praxis wird ihr Signal meist in ein Normsignal (z. B. 4 bis 20 mA) umgeformt.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
       "id": "sen-023",
       "topic": "sensorik",
       "part": "FA",
@@ -16786,6 +17701,2075 @@
       ],
       "explanation": "Die JAV achtet z. B. auf die Einhaltung des Jugendarbeitsschutzgesetzes und regt Maßnahmen zur Ausbildung an. Ihre Anliegen setzt sie über den Betriebsrat durch, an dessen Sitzungen sie teilnehmen darf. (Rechtsstand Dezember 2026.)",
       "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f01",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Ein Wälzlager an einem Förderbandantrieb ist defekt und soll getauscht werden. Beschreiben Sie die Arbeitsschritte von der Vorbereitung bis zur Übergabe.",
+      "keypoints": [
+        "Ersatzteil, Werkzeug und Unterlagen bereitstellen, Termin mit der Produktion abstimmen",
+        "Anlage abschalten, gegen Wiedereinschalten sichern, Energiefreiheit prüfen",
+        "Lager fachgerecht demontieren (Abzieher), Sitz und Welle prüfen und reinigen",
+        "Neues Lager richtig montieren (Kraft über den passenden Ring, ggf. anwärmen), schmieren",
+        "Probelauf mit Kontrolle von Geräusch, Temperatur und Laufruhe",
+        "Arbeit dokumentieren und Anlage an den Betreiber übergeben"
+      ],
+      "explanation": "Zuerst wird der Auftrag vorbereitet: passendes Lager laut Stückliste, Abzieher, Montagewerkzeug und Fett bereitlegen und den Stillstand mit der Produktion abstimmen. Vor Beginn wird die Anlage abgeschaltet, gegen Wiedereinschalten gesichert und die Energiefreiheit festgestellt. Das alte Lager wird mit einem Abzieher demontiert, Welle und Gehäusesitz werden auf Verschleiß geprüft und gereinigt. Das neue Lager wird so montiert, dass die Montagekraft über den Ring mit Festsitz geht, bei Bedarf wird es induktiv angewärmt, dann geschmiert. Nach dem Zusammenbau folgt ein Probelauf mit Kontrolle von Geräusch, Temperatur und Laufruhe. Zum Schluss wird der Austausch im Instandhaltungsprotokoll dokumentiert und die Anlage übergeben.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f02",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Was muss ein Übergabeprotokoll nach einer Instandsetzung mindestens enthalten?",
+      "keypoints": [
+        "Anlage, Auftrag, Datum und ausführende Person",
+        "Festgestellter Fehler bzw. Ursache",
+        "Durchgeführte Arbeiten und getauschte Teile",
+        "Ergebnisse von Prüfungen und Probelauf",
+        "Unterschriften von Ausführendem und Betreiber"
+      ],
+      "explanation": "Das Protokoll nennt Anlage, Auftragsnummer, Datum und wer gearbeitet hat. Es beschreibt den Fehler und die gefundene Ursache, die durchgeführten Arbeiten und die eingebauten Ersatzteile. Dazu kommen die Ergebnisse der Prüfungen (z. B. Messwerte, Funktionsprüfung der Sicherheitseinrichtungen) und Hinweise für den Betreiber. Mit den Unterschriften von Ausführendem und Betreiber ist die Übergabe nachweisbar.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f03",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Erklären Sie den PDCA-Zyklus und nennen Sie ein Beispiel aus der Instandhaltung.",
+      "keypoints": [
+        "Plan: Ziel und Maßnahme planen",
+        "Do: Maßnahme umsetzen, zunächst im Kleinen",
+        "Check: Ergebnis prüfen und mit dem Ziel vergleichen",
+        "Act: Bewährtes als Standard festlegen oder neu planen",
+        "Passendes Beispiel, z. B. Verringern von Stillständen durch ein neues Schmierintervall"
+      ],
+      "explanation": "Der PDCA-Zyklus (Deming-Kreis) ist ein Verfahren zur ständigen Verbesserung. Plan: Problem analysieren, Ziel und Maßnahme festlegen. Do: Maßnahme umsetzen, oft erst als Versuch. Check: Wirkung messen und mit dem Ziel vergleichen. Act: Hat sich die Maßnahme bewährt, wird sie Standard, sonst beginnt der Zyklus neu. Beispiel: Ein Getriebe fällt häufig aus. Man plant kürzere Schmierintervalle, führt sie an einer Linie ein, vergleicht nach drei Monaten die Ausfälle und übernimmt die Regelung dann für alle Linien.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f04",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Worin unterscheiden sich Lastenheft und Pflichtenheft?",
+      "keypoints": [
+        "Lastenheft wird vom Auftraggeber erstellt",
+        "Lastenheft beschreibt, WAS gefordert ist",
+        "Pflichtenheft wird vom Auftragnehmer erstellt",
+        "Pflichtenheft beschreibt, WIE die Anforderungen umgesetzt werden"
+      ],
+      "explanation": "Das Lastenheft schreibt der Auftraggeber (Kunde). Es enthält alle Anforderungen an das Ergebnis, also was die Anlage können muss. Das Pflichtenheft erstellt der Auftragnehmer als Antwort darauf. Es beschreibt, wie und womit die Anforderungen umgesetzt werden, und wird oft Vertragsbestandteil.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f05",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Bei einer Anlage treten immer wieder Fehlteile auf. Wie kann ein Ursache-Wirkungs-Diagramm (Ishikawa) helfen? Nennen Sie die typischen Einflussgruppen.",
+      "keypoints": [
+        "Problem wird als Wirkung an den Kopf des Diagramms geschrieben",
+        "Mögliche Ursachen werden nach Gruppen geordnet gesammelt",
+        "Einflussgruppen: Mensch, Maschine, Material, Methode, Mitwelt (Umwelt), Messung",
+        "Hilft im Team systematisch zu suchen und nichts zu übersehen"
+      ],
+      "explanation": "Beim Ishikawa-Diagramm (Fischgräten-Diagramm) steht das Problem, z. B. Fehlteile, am Kopf. Auf den Gräten sammelt das Team mögliche Ursachen, geordnet nach Einflussgruppen: Mensch, Maschine, Material, Methode, Mitwelt und Messung. So wird systematisch und vollständig gesucht. Die wahrscheinlichsten Ursachen werden anschließend gezielt überprüft.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f06",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Welche Punkte prüfen Sie, bevor Sie Material für einen Kundenauftrag bestellen?",
+      "keypoints": [
+        "Bestand im Lager prüfen",
+        "Genaue Spezifikation bzw. Artikelnummer klären",
+        "Menge einschließlich Reserve und Verschnitt festlegen",
+        "Lieferzeit gegen den Termin prüfen",
+        "Preise und Lieferanten vergleichen"
+      ],
+      "explanation": "Zuerst wird geprüft, ob das Material bereits im Lager vorhanden ist. Dann muss klar sein, was genau gebraucht wird (Typ, Größe, Artikelnummer, Normen). Die Menge berücksichtigt Verschnitt und eine sinnvolle Reserve. Die Lieferzeit muss zum geplanten Termin passen. Bei größeren Mengen werden Angebote verschiedener Lieferanten verglichen, z. B. nach Preis, Qualität und Zuverlässigkeit.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f07",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Ein Kunde reklamiert, dass eine von Ihnen reparierte Maschine erneut ausfällt. Wie gehen Sie vor?",
+      "keypoints": [
+        "Ruhig und sachlich bleiben, Anliegen ernst nehmen",
+        "Fehlerbild genau aufnehmen und dokumentieren",
+        "Vorgesetzten bzw. zuständige Stelle informieren",
+        "Fehler vor Ort prüfen, Ursache suchen",
+        "Lösung und Termin mit dem Kunden vereinbaren"
+      ],
+      "explanation": "Reklamationen werden ernst genommen und sachlich behandelt, auch wenn der Kunde verärgert ist. Man nimmt das Fehlerbild genau auf (was, wann, wie oft) und dokumentiert es. Der Vorgesetzte bzw. der Kundendienst wird informiert, damit Gewährleistung und Kosten geklärt werden. Dann wird der Fehler vor Ort geprüft und die Ursache gesucht. Mit dem Kunden wird eine Lösung und ein verbindlicher Termin vereinbart und das Ergebnis dokumentiert.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f08",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Nennen Sie Inhalte, die bei der Einweisung eines Bedieners in eine neue Anlage vermittelt werden müssen.",
+      "keypoints": [
+        "Bestimmungsgemäße Verwendung und Funktion",
+        "Bedienung, Betriebsarten, Anfahren und Abschalten",
+        "Sicherheitseinrichtungen und Not-Halt, Restgefahren",
+        "Verhalten bei Störungen und zuständige Ansprechpartner",
+        "Einweisung dokumentieren und unterschreiben lassen"
+      ],
+      "explanation": "Der Bediener muss wissen, wofür die Anlage gedacht ist und wie sie funktioniert. Er lernt Bedienung, Betriebsarten, das Anfahren und das sichere Abschalten. Besonders wichtig sind Lage und Funktion des Not-Halts, der Schutzeinrichtungen und die Restgefahren aus der Betriebsanleitung. Dazu kommen das Verhalten bei Störungen, einfache Pflegearbeiten und Ansprechpartner. Die Einweisung wird schriftlich dokumentiert und vom Bediener unterschrieben.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f09",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Warum ist eine Gefährdungsbeurteilung vor Instandhaltungsarbeiten nötig und wie läuft sie ab?",
+      "keypoints": [
+        "Gesetzliche Pflicht des Arbeitgebers (Arbeitsschutzgesetz)",
+        "Arbeitsbereich und Tätigkeiten festlegen",
+        "Gefährdungen ermitteln und beurteilen",
+        "Schutzmaßnahmen nach STOP-Reihenfolge festlegen und umsetzen",
+        "Wirksamkeit prüfen und dokumentieren"
+      ],
+      "explanation": "Nach dem Arbeitsschutzgesetz muss der Arbeitgeber die Gefährdungen bei der Arbeit beurteilen. Bei Instandhaltung entstehen besondere Gefahren, z. B. durch abgebaute Schutzeinrichtungen, gespeicherte Energie oder Arbeiten in der Höhe. Ablauf: Arbeitsbereich und Tätigkeiten festlegen, Gefährdungen ermitteln und beurteilen, Maßnahmen in der Reihenfolge Substitution, technisch, organisatorisch, persönlich (STOP) festlegen und umsetzen, Wirksamkeit prüfen, alles dokumentieren und regelmäßig fortschreiben.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-f10",
+      "topic": "orga",
+      "part": "AP",
+      "type": "free",
+      "text": "Ein Auftrag kann nicht zum vereinbarten Termin fertig werden, weil ein Ersatzteil fehlt. Wie reagieren Sie?",
+      "keypoints": [
+        "Vorgesetzten bzw. Auftraggeber frühzeitig informieren",
+        "Grund und neuen realistischen Termin nennen",
+        "Alternativen prüfen (anderer Lieferant, Ersatzteil aus Lager, Übergangslösung)",
+        "Absprache dokumentieren"
+      ],
+      "explanation": "Wichtig ist, früh und ehrlich zu informieren, nicht erst am Termin. Man nennt den Grund und einen realistischen neuen Termin. Gleichzeitig werden Alternativen geprüft, z. B. ein Eillieferant, ein gleichwertiges Teil oder eine sichere Übergangslösung. Die neue Absprache wird schriftlich festgehalten.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "si-f01",
+      "topic": "sicherheit",
+      "part": "AP",
+      "type": "free",
+      "text": "Nennen Sie die fünf Sicherheitsregeln in der richtigen Reihenfolge.",
+      "keypoints": [
+        "1. Freischalten",
+        "2. Gegen Wiedereinschalten sichern",
+        "3. Spannungsfreiheit allpolig feststellen",
+        "4. Erden und kurzschließen",
+        "5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken"
+      ],
+      "explanation": "Die fünf Sicherheitsregeln nach DIN VDE 0105-100: 1. Freischalten. 2. Gegen Wiedereinschalten sichern. 3. Spannungsfreiheit allpolig feststellen. 4. Erden und kurzschließen. 5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken. Nach der Arbeit werden sie in umgekehrter Reihenfolge aufgehoben. Regel 4 ist bei Niederspannung unter bestimmten Bedingungen entbehrlich.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "si-f02",
+      "topic": "sicherheit",
+      "part": "AP",
+      "type": "free",
+      "text": "Welche Maßnahmen treffen Sie, bevor Sie an einer pneumatischen Anlage einen Zylinder ausbauen?",
+      "keypoints": [
+        "Druckluftzufuhr absperren und gegen Wiedereinschalten sichern",
+        "Anlage entlüften und Restdruck prüfen (Manometer)",
+        "Hängende Lasten und gespannte Federn sichern bzw. abstützen",
+        "Elektrische Steuerung abschalten bzw. sichern"
+      ],
+      "explanation": "Die Druckluftzufuhr wird am Einschaltventil abgesperrt und z. B. mit einem Schloss gesichert. Die Anlage wird entlüftet und am Manometer geprüft, dass kein Druck mehr vorhanden ist. Achtung: In Leitungen hinter gesperrten Ventilen oder in Speichern kann Restdruck bleiben. Lasten, die durch Schwerkraft absinken könnten, werden abgestützt. Auch die elektrische Steuerung wird abgeschaltet, damit keine Ventile unerwartet schalten.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "si-f03",
+      "topic": "sicherheit",
+      "part": "AP",
+      "type": "free",
+      "text": "Was versteht man unter Lockout-Tagout (LOTO) und welche Schritte gehören dazu?",
+      "keypoints": [
+        "Verfahren zum sicheren Abschalten und Sichern aller Energiequellen",
+        "Alle Energiearten ermitteln (elektrisch, pneumatisch, hydraulisch, mechanisch)",
+        "Trennstellen abschalten und mit persönlichem Schloss sichern (Lockout)",
+        "Anhänger mit Name und Grund anbringen (Tagout)",
+        "Energiefreiheit prüfen, bevor die Arbeit beginnt"
+      ],
+      "explanation": "Lockout-Tagout ist ein Verfahren, mit dem eine Anlage vor Arbeiten von allen Energiequellen getrennt und gegen Wiedereinschalten gesichert wird. Zuerst werden alle Energiearten ermittelt, auch gespeicherte Energie wie Druckspeicher oder Federn. Jede Trennstelle wird abgeschaltet und mit einem persönlichen Schloss gesichert. Ein Anhänger zeigt, wer arbeitet und warum. Vor Arbeitsbeginn wird geprüft, dass die Anlage wirklich energiefrei ist, z. B. durch einen Startversuch und Messung.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "si-f04",
+      "topic": "sicherheit",
+      "part": "AP",
+      "type": "free",
+      "text": "Welche Prüfungen gehören zur Wiederholungsprüfung eines ortsveränderlichen elektrischen Geräts der Schutzklasse I?",
+      "keypoints": [
+        "Sichtprüfung auf Beschädigungen",
+        "Messung des Schutzleiterwiderstands",
+        "Messung des Isolationswiderstands",
+        "Messung des Schutzleiter- bzw. Berührungsstroms",
+        "Funktionsprüfung und Dokumentation"
+      ],
+      "explanation": "Die Prüfung erfolgt nach DIN VDE 0701-0702. Zuerst wird das Gerät besichtigt (Gehäuse, Leitung, Stecker, Zugentlastung). Bei Schutzklasse I wird der Schutzleiterwiderstand gemessen. Dann folgen Isolationswiderstand und Schutzleiterstrom bzw. Berührungsstrom. Zum Schluss wird die Funktion geprüft, das Ergebnis dokumentiert und das Gerät mit einer Prüfplakette gekennzeichnet.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-f01",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "free",
+      "text": "Welche Prüfungen sind bei der Erstprüfung einer neu errichteten elektrischen Anlage vor der Inbetriebnahme durchzuführen?",
+      "keypoints": [
+        "Besichtigen (richtige Auswahl und Errichtung, keine Schäden)",
+        "Durchgängigkeit der Schutzleiter und Potentialausgleichsleiter messen",
+        "Isolationswiderstand messen",
+        "Wirksamkeit der Schutzmaßnahme prüfen (Schleifenimpedanz, RCD-Auslösung)",
+        "Drehfeld und Funktion prüfen, Ergebnisse dokumentieren"
+      ],
+      "explanation": "Nach DIN VDE 0100-600 wird die Anlage zuerst besichtigt: richtige Betriebsmittel, Leitungsquerschnitte, Schutzorgane, Kennzeichnung, keine Beschädigungen. Dann wird erprobt und gemessen: Durchgängigkeit von Schutz- und Schutzpotentialausgleichsleitern, Isolationswiderstand, Schleifenimpedanz bzw. Abschaltbedingungen und die Auslösung der Fehlerstrom-Schutzeinrichtungen. Dazu kommen Drehfeldprüfung und Funktionsprüfung. Alles wird in einem Prüfprotokoll dokumentiert.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-f02",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "free",
+      "text": "Nach welchen Kriterien wird der Querschnitt einer Motorzuleitung ausgewählt?",
+      "keypoints": [
+        "Strombelastbarkeit abhängig vom Strom",
+        "Verlegeart und Häufung",
+        "Umgebungstemperatur",
+        "Zulässiger Spannungsfall",
+        "Abschaltbedingung bzw. Kurzschlussschutz durch das Schutzorgan"
+      ],
+      "explanation": "Die Leitung muss den Betriebsstrom dauerhaft führen können. Die Strombelastbarkeit hängt von der Verlegeart, der Häufung mehrerer Leitungen und der Umgebungstemperatur ab (Umrechnungsfaktoren). Bei langen Leitungen ist der Spannungsfall zu prüfen. Außerdem muss das vorgeschaltete Schutzorgan die Leitung bei Überlast und Kurzschluss schützen und im Fehlerfall rechtzeitig abschalten.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-f01",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "free",
+      "text": "Vergleichen Sie die ausfallorientierte, die vorbeugende und die zustandsorientierte Instandhaltung.",
+      "keypoints": [
+        "Ausfallorientiert: Reparatur erst nach dem Ausfall, geringe Planbarkeit",
+        "Vorbeugend: Austausch nach festen Intervallen, Teile werden oft vor Ende ihrer Lebensdauer getauscht",
+        "Zustandsorientiert: Zustand wird überwacht, Eingriff bei Bedarf",
+        "Passendes Einsatzbeispiel zu mindestens einer Strategie"
+      ],
+      "explanation": "Bei der ausfallorientierten Instandhaltung wird erst repariert, wenn etwas ausgefallen ist. Das spart Wartung, führt aber zu ungeplanten Stillständen, sinnvoll für unkritische, billige Teile wie eine Leuchte. Die vorbeugende Instandhaltung tauscht Teile nach festen Intervallen (Zeit, Stückzahl). Ausfälle werden selten, aber Teile werden oft zu früh getauscht, z. B. Filterwechsel. Die zustandsorientierte Instandhaltung überwacht den Zustand, z. B. Schwingung oder Temperatur eines Lagers, und greift erst ein, wenn sich Verschleiß zeigt. Sie nutzt die Lebensdauer gut aus, braucht aber Messtechnik.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-f02",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "free",
+      "text": "Worauf achten Sie bei der Montage einer hochfesten Schraubenverbindung, z. B. an einem Motorflansch?",
+      "keypoints": [
+        "Richtige Schraube nach Festigkeitsklasse und Länge verwenden",
+        "Saubere, unbeschädigte Gewinde und Auflageflächen",
+        "Mit vorgeschriebenem Drehmoment anziehen (Drehmomentschlüssel)",
+        "Bei mehreren Schrauben über Kreuz anziehen",
+        "Bei Bedarf gegen Lösen sichern"
+      ],
+      "explanation": "Es werden Schrauben in der geforderten Festigkeitsklasse (z. B. 8.8) und passender Länge eingesetzt. Gewinde und Auflageflächen müssen sauber und unbeschädigt sein, Schmierung nur, wenn vorgeschrieben, weil sie die Vorspannkraft verändert. Angezogen wird mit dem Drehmomentschlüssel auf den vorgeschriebenen Wert, bei Flanschen über Kreuz in mehreren Stufen. Wo Schwingungen auftreten, wird die Verbindung z. B. mit flüssiger Schraubensicherung gesichert.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-f03",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "free",
+      "text": "Ein Motor wird über eine elastische Kupplung mit einem Getriebe verbunden. Warum muss die Welle ausgerichtet werden und wie gehen Sie vor?",
+      "keypoints": [
+        "Fehlausrichtung führt zu Schwingungen, Lager- und Kupplungsschäden",
+        "Radialen Versatz und Winkelversatz prüfen",
+        "Mit Haarlineal, Messuhr oder Laser messen",
+        "Mit Unterlegblechen und seitlichem Verschieben korrigieren",
+        "Schrauben anziehen und erneut kontrollieren"
+      ],
+      "explanation": "Auch elastische Kupplungen gleichen nur kleine Fehler aus. Eine Fehlausrichtung erzeugt Zwangskräfte, Schwingungen, Wärme und frühzeitigen Verschleiß an Lagern, Dichtungen und Kupplung. Geprüft werden Parallelversatz und Winkelversatz in vertikaler und horizontaler Richtung, einfach mit Haarlineal und Fühlerlehre, genauer mit Messuhr oder Laser-Ausrichtsystem. Korrigiert wird mit Unterlegblechen unter den Motorfüßen und durch seitliches Verschieben. Nach dem Festziehen wird nochmals gemessen.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-f01",
+      "topic": "pneumatik",
+      "part": "AP",
+      "type": "free",
+      "text": "Welche Wartungsarbeiten fallen an einer Wartungseinheit (Filter, Druckregler, ggf. Öler) regelmäßig an?",
+      "keypoints": [
+        "Kondensat ablassen bzw. automatischen Ablass prüfen",
+        "Filterelement prüfen und bei Verschmutzung tauschen",
+        "Eingestellten Druck am Manometer kontrollieren",
+        "Ölstand und Tropfmenge am Öler prüfen (falls vorhanden)",
+        "Auf Leckagen prüfen"
+      ],
+      "explanation": "Das Kondensat im Filterbehälter wird abgelassen bzw. der automatische Ablass geprüft. Das Filterelement wird kontrolliert und bei Verschmutzung oder zu hohem Druckabfall gewechselt. Am Manometer wird der eingestellte Betriebsdruck geprüft. Ist ein Öler vorhanden, werden Ölstand und Tropfmenge kontrolliert. Außerdem wird auf hörbare Leckagen geachtet, weil diese viel Energie kosten.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-f01",
+      "topic": "hydraulik",
+      "part": "AP",
+      "type": "free",
+      "text": "Was ist bei der Inbetriebnahme einer Hydraulikanlage nach einem Ölwechsel zu beachten?",
+      "keypoints": [
+        "Vorgeschriebenes Öl verwenden und sauber einfüllen (über Filter)",
+        "Pumpe vor dem Start befüllen bzw. Drehrichtung prüfen",
+        "Anlage drucklos bzw. mit niedrigem Druck anfahren",
+        "Zylinder und Leitungen entlüften",
+        "Ölstand, Dichtheit und Temperatur kontrollieren"
+      ],
+      "explanation": "Es wird nur das vorgeschriebene Öl verwendet und über einen Filter eingefüllt, da Schmutz die häufigste Ausfallursache ist. Die Pumpe muss befüllt sein und die Drehrichtung des Motors stimmen, sonst läuft sie trocken. Angefahren wird zuerst drucklos bzw. mit niedrigem Druck. Zylinder werden mehrfach mit geringer Last ganz ein- und ausgefahren, um die Luft zu entfernen. Danach werden Ölstand nachgefüllt, Dichtheit geprüft und Druck und Temperatur beobachtet.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-f01",
+      "topic": "sps",
+      "part": "FA",
+      "type": "free",
+      "text": "Erklären Sie, warum ein Stopp-Taster als Öffner an die SPS angeschlossen wird, und was im Programm dabei zu beachten ist.",
+      "keypoints": [
+        "Drahtbruch erzeugt dasselbe Signal wie Betätigen (0-Signal)",
+        "Die Anlage geht bei Drahtbruch in den sicheren Zustand",
+        "Im Programm wird der Eingang nicht negiert abgefragt: 1 bedeutet nicht betätigt"
+      ],
+      "explanation": "Der Öffner liefert im Ruhezustand ein 1-Signal. Wird er betätigt oder reißt die Leitung, fällt das Signal auf 0. Damit führt ein Drahtbruch zum Abschalten, die Anlage wird sicher. Im Programm muss man beachten, dass 1 nicht betätigt bedeutet: In der Selbsthaltung bzw. am Rücksetzeingang wird das Signal so verknüpft, dass das 0-Signal abschaltet.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-f02",
+      "topic": "sps",
+      "part": "FA",
+      "type": "free",
+      "text": "Nennen Sie Vorteile einer Schrittkette gegenüber einer reinen Verknüpfungssteuerung bei Ablaufsteuerungen.",
+      "keypoints": [
+        "Übersichtlicher, Ablauf ist klar in Schritte gegliedert",
+        "Immer nur definierte Schritte aktiv, Verriegelungen ergeben sich aus der Struktur",
+        "Einfache Fehlersuche: aktiver Schritt und fehlende Weiterschaltbedingung sind sichtbar",
+        "Leicht zu ändern oder zu erweitern"
+      ],
+      "explanation": "In einer Schrittkette folgt auf jeden Schritt eine Weiterschaltbedingung. Der Ablauf ist dadurch übersichtlich und passt direkt zur Funktionsbeschreibung (z. B. GRAFCET). Da nur definierte Schritte aktiv sind, entstehen keine unerwünschten Zustände. Bei einer Störung sieht man sofort, in welchem Schritt die Anlage steht und welche Bedingung fehlt. Zusätzliche Schritte lassen sich einfach einfügen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-f03",
+      "topic": "sps",
+      "part": "FA",
+      "type": "free",
+      "text": "Ein Zylinder fährt nicht aus. Die SPS zeigt, dass der Ausgang für das Ventil gesetzt ist. Beschreiben Sie eine systematische Fehlersuche.",
+      "keypoints": [
+        "Ausgangs-LED an der Baugruppe und Spannung am Ausgang prüfen",
+        "Leitung und Spannung am Ventilstecker bzw. an der Magnetspule messen",
+        "Spule prüfen bzw. Ventil von Hand betätigen (Handhilfsbetätigung)",
+        "Druckluftversorgung und Wartungseinheit prüfen",
+        "Zylinder mechanisch prüfen (Verklemmung, Drossel geschlossen)"
+      ],
+      "explanation": "Man sucht vom Signal aus in Richtung Aktor. Zuerst wird geprüft, ob die Ausgangs-LED leuchtet und am Ausgang 24 V anliegen. Dann wird am Ventilstecker gemessen, ob die Spannung ankommt (Leitung, Klemmen, Sicherung). Liegt die Spannung an, wird die Spule geprüft oder das Ventil mit der Handhilfsbetätigung geschaltet. Fährt der Zylinder dann immer noch nicht, liegt es an der Pneumatik: Druckluft, Wartungseinheit, geschlossene Drossel oder eine mechanische Verklemmung.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-f04",
+      "topic": "sps",
+      "part": "FA",
+      "type": "free",
+      "text": "Wie kann eine SPS bei einem Analogsignal 4 bis 20 mA einen Drahtbruch erkennen, und wie sollte das Programm reagieren?",
+      "keypoints": [
+        "Strom deutlich unter 4 mA (z. B. unter 3,6 mA) gilt als Fehler",
+        "Viele Analogbaugruppen melden Drahtbruch selbst per Diagnose",
+        "Programm verwendet den Wert nicht mehr als Messwert",
+        "Anlage in sicheren Zustand bringen und Störmeldung ausgeben"
+      ],
+      "explanation": "Beim Signal 4 bis 20 mA fließen auch beim kleinsten Messwert 4 mA. Fällt der Strom deutlich darunter, etwa unter 3,6 mA, liegt ein Fehler wie Drahtbruch vor. Viele Baugruppen erkennen das selbst und setzen ein Diagnosebit oder einen Überlaufwert. Das Programm darf den Wert dann nicht weiterverwenden, weil sonst z. B. eine Regelung falsch reagiert. Es bringt die Anlage in einen sicheren Zustand und meldet die Störung.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-f05",
+      "topic": "sps",
+      "part": "FA",
+      "type": "free",
+      "text": "Warum darf eine Not-Halt-Funktion nicht nur über eine Standard-SPS abgeschaltet werden?",
+      "keypoints": [
+        "Standard-SPS ist nicht für Sicherheitsfunktionen ausgelegt (Fehler im Programm oder in der Hardware möglich)",
+        "Not-Halt muss über Sicherheitstechnik wirken: Sicherheitsschaltgerät oder Sicherheits-SPS",
+        "Redundanz und Selbstüberwachung erforderlich",
+        "Standard-SPS darf den Not-Halt nur melden bzw. auswerten"
+      ],
+      "explanation": "Eine normale SPS kann durch Programmfehler, verschweißte Ausgänge oder Hardwaredefekte versagen, ohne dass es auffällt. Der Not-Halt muss deshalb über zugelassene Sicherheitstechnik wirken, z. B. ein Sicherheitsschaltgerät mit zwei Kanälen oder eine Sicherheits-SPS. Diese arbeiten redundant und überwachen sich selbst. Die Standard-SPS erhält nur eine Meldung, um z. B. die Schrittkette zurückzusetzen oder anzuzeigen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-f06",
+      "topic": "sps",
+      "part": "FA",
+      "type": "free",
+      "text": "Ein Motor wird über einen Taster S1 (Ein) und einen Taster S0 (Aus, Öffner) gesteuert. Beschreiben Sie die Funktion der Selbsthaltung und welches Verhalten bei gleichzeitigem Drücken beider Taster gewünscht ist.",
+      "keypoints": [
+        "S1 setzt den Ausgang, der Ausgang hält sich über seinen eigenen Kontakt bzw. einen Speicher",
+        "S0 unterbricht die Selbsthaltung und schaltet ab",
+        "Bei gleichzeitiger Betätigung muss Aus Vorrang haben (rücksetzdominant)",
+        "Nach Spannungsausfall läuft der Motor nicht von selbst wieder an"
+      ],
+      "explanation": "Beim Drücken von S1 wird der Ausgang eingeschaltet. Über einen parallelen Kontakt des Ausgangs bzw. einen Speicher (RS) bleibt er eingeschaltet, wenn S1 losgelassen wird. S0 unterbricht die Selbsthaltung. Werden beide gleichzeitig gedrückt, muss der Motor aus sein, deshalb wird die Selbsthaltung bzw. der Speicher rücksetzdominant aufgebaut. Ein weiterer Vorteil: Nach einem Spannungsausfall fällt die Selbsthaltung ab und der Motor läuft nicht unerwartet wieder an.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-f01",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "free",
+      "text": "Auf einem Förderband sollen schwarze Kunststoffteile erkannt werden. Welche Sensoren eignen sich, welche nicht? Begründen Sie.",
+      "keypoints": [
+        "Induktiver Sensor ungeeignet, er erkennt nur Metall",
+        "Kapazitiver Sensor geeignet, er erkennt auch Kunststoff",
+        "Einweglichtschranke geeignet, unabhängig von Farbe und Werkstoff",
+        "Reflexionslichttaster kann bei schwarzer, matter Oberfläche Probleme haben"
+      ],
+      "explanation": "Ein induktiver Sensor scheidet aus, weil er nur auf Metall reagiert. Ein kapazitiver Sensor erkennt Kunststoff, sein Schaltabstand ist aber klein und von Werkstoff und Feuchte abhängig. Eine Einweglichtschranke erkennt jedes undurchsichtige Teil unabhängig von Farbe und ist sehr zuverlässig. Ein Reflexionslichttaster wertet das zurückgestreute Licht aus, schwarze matte Teile reflektieren wenig, deshalb ist die Reichweite stark verringert. Eine Lösung ist ein Taster mit Hintergrundausblendung.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-f02",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "free",
+      "text": "Erklären Sie den Unterschied zwischen einem Inkremental- und einem Absolutwertgeber. Wann setzen Sie welchen ein?",
+      "keypoints": [
+        "Inkrementalgeber liefert Impulse, die Position entsteht durch Zählen",
+        "Nach Spannungsausfall muss eine Referenzfahrt erfolgen",
+        "Absolutwertgeber liefert für jede Stellung einen eindeutigen Code",
+        "Absolutwertgeber kennt die Position sofort nach dem Einschalten",
+        "Passendes Einsatzbeispiel für jeden Typ"
+      ],
+      "explanation": "Ein Inkrementalgeber gibt bei Drehung Impulse aus (Spuren A, B und Nullimpuls). Die Steuerung zählt sie und kennt so die Position relativ zu einem Referenzpunkt. Nach Spannungsausfall geht diese Information verloren, eine Referenzfahrt ist nötig. Er ist günstig und gut für Drehzahl- und Wegmessung, wenn Referenzieren möglich ist. Ein Absolutwertgeber liefert für jede Winkelstellung (beim Multiturn auch über viele Umdrehungen) einen eindeutigen Wert. Er wird eingesetzt, wenn die Position sofort nach dem Einschalten bekannt sein muss, z. B. bei Robotern, Hubwerken oder Achsen, die nicht frei referenzieren können.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-f03",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "free",
+      "text": "Erklären Sie den Unterschied zwischen PNP- und NPN-Sensoren und worauf Sie beim Tausch eines Sensors achten müssen.",
+      "keypoints": [
+        "PNP schaltet die Last gegen +24 V (plusschaltend)",
+        "NPN schaltet die Last gegen 0 V (minusschaltend)",
+        "Schaltausgang muss zur Eingangsbaugruppe passen",
+        "Auch Schaltfunktion (Schließer/Öffner), Schaltabstand und Anschlussbelegung müssen stimmen"
+      ],
+      "explanation": "Ein PNP-Sensor legt im geschalteten Zustand +24 V an den Ausgang, die Last liegt zwischen Ausgang und 0 V. Ein NPN-Sensor schaltet den Ausgang gegen 0 V, die Last liegt zwischen +24 V und Ausgang. In Europa sind SPS-Eingänge meist für PNP ausgelegt. Beim Tausch muss der neue Sensor dieselbe Schaltlogik haben, ebenso die gleiche Schaltfunktion (Schließer oder Öffner), einen passenden Schaltabstand, Bauform und Anschlussbelegung.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-f04",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "free",
+      "text": "Warum wird ein Pt100 bei längeren Leitungen in Drei- oder Vierleiterschaltung angeschlossen?",
+      "keypoints": [
+        "Der Leitungswiderstand addiert sich in der Zweileiterschaltung zum Messwert",
+        "Folge: zu hohe Temperaturanzeige",
+        "Dreileiterschaltung kompensiert den Leitungswiderstand weitgehend",
+        "Vierleiterschaltung: Messung stromlos über getrennte Leitungen, am genauesten"
+      ],
+      "explanation": "Ein Pt100 ändert seinen Widerstand nur um etwa 0,385 Ω pro Kelvin. In der Zweileiterschaltung wird der Widerstand der Zuleitungen mitgemessen, schon 1 Ω Leitungswiderstand ergibt etwa 2,6 K Fehler, die Anzeige ist zu hoch. In der Dreileiterschaltung wird der Leitungswiderstand über einen dritten Leiter erfasst und rechnerisch ausgeglichen. In der Vierleiterschaltung fließt der Messstrom über zwei Leitungen, die Spannung wird über zwei weitere nahezu stromlos gemessen, so hat der Leitungswiderstand keinen Einfluss.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-f01",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "free",
+      "text": "Beschreiben Sie den Regelkreis einer Ofentemperaturregelung. Nennen Sie Regelgröße, Führungsgröße, Stellgröße, Störgrößen sowie Stellglied und Messglied.",
+      "keypoints": [
+        "Regelgröße: Ofentemperatur, Führungsgröße: Sollwert der Temperatur",
+        "Stellgröße: Heizleistung bzw. Ansteuersignal",
+        "Störgrößen, z. B. geöffnete Tür, kaltes Werkstück, Umgebungstemperatur",
+        "Stellglied: Schütz, Thyristorsteller o. Ä.; Messglied: Thermoelement oder Pt100",
+        "Regler vergleicht Soll- und Istwert und verstellt die Heizleistung"
+      ],
+      "explanation": "Der Temperaturfühler (z. B. Thermoelement) misst die Ofentemperatur, die Regelgröße x. Der Regler vergleicht sie mit dem Sollwert w und bildet die Regeldifferenz e = w - x. Daraus berechnet er die Stellgröße y, die über das Stellglied (Schütz oder Thyristorsteller) die Heizleistung einstellt. Störgrößen wie eine geöffnete Tür, ein eingelegtes kaltes Werkstück oder Schwankungen der Netzspannung verändern die Temperatur, der Regler gleicht das über den geschlossenen Kreis aus.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-f02",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "free",
+      "text": "Warum bleibt bei einem P-Regler an einer Strecke mit Ausgleich eine Regelabweichung, und wie lässt sie sich beseitigen?",
+      "keypoints": [
+        "P-Regler erzeugt Stellgröße nur, wenn eine Regeldifferenz vorhanden ist",
+        "Für die nötige Stellgröße im Beharrungszustand bleibt daher eine Abweichung",
+        "Größeres Kp verkleinert sie, führt aber zu Schwingneigung",
+        "I-Anteil (PI-Regler) beseitigt sie vollständig"
+      ],
+      "explanation": "Beim P-Regler gilt y = Kp · e. Um z. B. einen Ofen dauerhaft warm zu halten, braucht man eine bestimmte Heizleistung. Diese entsteht nur, wenn eine Regeldifferenz übrig bleibt. Je größer Kp, desto kleiner ist diese Abweichung, aber zu großes Kp lässt den Kreis schwingen. Ein I-Anteil integriert die Abweichung so lange, bis sie null ist, und hält dann die nötige Stellgröße. Deshalb wird meist ein PI-Regler verwendet.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-f03",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "free",
+      "text": "Ein Regelkreis schwingt nach einer Sollwertänderung stark und lange. Nennen Sie mögliche Ursachen und Abhilfen.",
+      "keypoints": [
+        "Verstärkung Kp zu groß: Kp verringern",
+        "Nachstellzeit Tn zu klein (I-Anteil zu stark): Tn vergrößern",
+        "Große Totzeit, z. B. ungünstig platzierter Fühler: Fühler näher an die Wirkstelle",
+        "Wirkungsrichtung, Stellglied mit Spiel oder Hysterese prüfen"
+      ],
+      "explanation": "Häufigste Ursache ist eine zu aggressive Reglereinstellung: zu hohes Kp oder eine zu kleine Nachstellzeit Tn. Abhilfe ist, Kp zu verkleinern und Tn zu vergrößern. Auch eine große Totzeit begünstigt Schwingungen, z. B. wenn der Fühler weit vom Stellglied entfernt sitzt; dann sollte die Messstelle verlegt werden. Weitere Ursachen sind ein Stellventil mit Spiel oder Hysterese oder ein schlecht angekoppelter Fühler.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-f01",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "free",
+      "text": "Warum wird ein Drehstrom-Asynchronmotor im Stern-Dreieck-Verfahren angelassen, und welche Nachteile hat das?",
+      "keypoints": [
+        "Anlaufstrom wird auf etwa ein Drittel verringert",
+        "Netz und Sicherungen werden entlastet",
+        "Nachteil: Anlaufmoment sinkt ebenfalls auf etwa ein Drittel",
+        "Nachteil: Stromspitze beim Umschalten",
+        "Motor muss für Dreieckbetrieb an 400 V ausgelegt sein (400/690 V)"
+      ],
+      "explanation": "Beim direkten Einschalten zieht ein Asynchronmotor das 5- bis 8-fache des Nennstroms. In Sternschaltung liegt an jedem Strang nur 230 V statt 400 V, dadurch sinkt der Anlaufstrom auf etwa ein Drittel. Nach dem Hochlaufen wird auf Dreieck umgeschaltet. Nachteile: Auch das Anlaufmoment sinkt auf etwa ein Drittel, der Motor darf daher nur leicht belastet anlaufen. Beim Umschalten entsteht eine Stromspitze. Voraussetzung ist ein Motor mit 400/690 V auf dem Typenschild. Heute werden oft Sanftanlasser oder Frequenzumrichter verwendet.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-f02",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "free",
+      "text": "Nennen Sie Vorteile eines Frequenzumrichters gegenüber dem direkten Einschalten eines Asynchronmotors sowie typische Probleme.",
+      "keypoints": [
+        "Stufenlose Drehzahlverstellung",
+        "Sanfter Anlauf und Bremsen über Rampen, kleiner Anlaufstrom",
+        "Energieeinsparung bei Pumpen und Lüftern",
+        "Probleme: Oberschwingungen und EMV (geschirmte Leitungen), Ableitströme",
+        "Probleme: Kühlung bei kleinen Drehzahlen, Lagerströme"
+      ],
+      "explanation": "Ein Frequenzumrichter verstellt die Drehzahl stufenlos über die Frequenz. Rampen sorgen für sanftes Anfahren und Bremsen, der Anlaufstrom bleibt klein, Mechanik und Netz werden geschont. Bei Pumpen und Lüftern spart die Drehzahlanpassung viel Energie. Nachteile: Umrichter erzeugen Oberschwingungen und Störungen, deshalb sind geschirmte Motorleitungen, EMV-Filter und richtige Erdung nötig. Ableitströme können normale RCDs auslösen (Typ B bzw. F nötig). Bei kleinen Drehzahlen kühlt der Eigenlüfter schlecht, und es können Lagerströme auftreten.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-f03",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "free",
+      "text": "Ein Drehstrommotor brummt beim Einschalten, läuft aber nicht an. Nennen Sie mögliche Ursachen und wie Sie vorgehen.",
+      "keypoints": [
+        "Ausfall eines Außenleiters (Sicherung, Schützkontakt, Klemme)",
+        "Spannungen an den Motorklemmen messen",
+        "Mechanische Blockade bzw. Überlast prüfen (von Hand drehen, Lager, Getriebe)",
+        "Wicklung prüfen (Widerstände, Isolation)",
+        "Sofort abschalten, damit die Wicklung nicht überhitzt"
+      ],
+      "explanation": "Typisches Bild eines Zweiphasenlaufs: Ein Außenleiter fehlt, z. B. durch eine ausgelöste Sicherung, einen verbrannten Schützkontakt oder eine lose Klemme. Der Motor entwickelt kein Anlaufmoment und brummt. Er wird sofort abgeschaltet, da er sonst überhitzt. Dann werden unter Beachtung der Sicherheitsregeln die Spannungen bis zu den Motorklemmen gemessen. Ist die Versorgung in Ordnung, wird geprüft, ob die Welle von Hand frei dreht (Lager, Getriebe, Last blockiert) und ob die Wicklungswiderstände symmetrisch und die Isolation in Ordnung sind.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-f04",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "free",
+      "text": "Wie ändern Sie die Drehrichtung eines Drehstrommotors, und was prüfen Sie vor der ersten Inbetriebnahme?",
+      "keypoints": [
+        "Zwei Außenleiter tauschen",
+        "Drehfeld des Netzes mit Drehfeldmessgerät prüfen",
+        "Drehrichtung zuerst kurz und ohne Last bzw. entkoppelt testen",
+        "Drehrichtungspfeil an Maschine bzw. Getriebe beachten"
+      ],
+      "explanation": "Die Drehrichtung ändert sich, wenn zwei beliebige Außenleiter vertauscht werden, denn dadurch kehrt sich das Drehfeld um. Bei Umrichterantrieben geschieht das per Parameter oder Steuersignal. Vor der ersten Inbetriebnahme wird das Drehfeld des Netzes gemessen und der Motor kurz angetippt, möglichst ohne Last oder von der Maschine getrennt, denn falsche Drehrichtung kann Pumpen, Rücklaufsperren oder Getriebe beschädigen. Der Drehrichtungspfeil an der Maschine zeigt die richtige Richtung.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-f02",
+      "topic": "pneumatik",
+      "part": "FA",
+      "type": "free",
+      "text": "Ein doppelt wirkender Zylinder fährt ruckartig und zu schnell aus. Wie stellen Sie eine gleichmäßige, langsamere Geschwindigkeit ein? Begründen Sie.",
+      "keypoints": [
+        "Drosselrückschlagventil in die Abluft einbauen (Abluftdrosselung)",
+        "Kolben ist zwischen zwei Luftpolstern eingespannt, dadurch gleichmäßiger Lauf",
+        "Zuluftdrosselung führt bei doppelt wirkenden Zylindern zu ruckartiger Bewegung (Stick-Slip)",
+        "Geschwindigkeit an der Drossel einstellen und kontern"
+      ],
+      "explanation": "Bei doppelt wirkenden Zylindern wird die Abluft gedrosselt. Dazu wird ein Drosselrückschlagventil so eingebaut, dass die zuströmende Luft frei über das Rückschlagventil fließt und die abströmende Luft durch die Drossel muss. Der Kolben ist dann zwischen zwei Druckpolstern eingespannt und läuft auch bei wechselnder Last gleichmäßig. Bei Zuluftdrosselung baut sich der Druck langsam auf, der Kolben ruckelt. Die Geschwindigkeit wird an der Drossel eingestellt und die Einstellung gesichert.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-f03",
+      "topic": "pneumatik",
+      "part": "FA",
+      "type": "free",
+      "text": "Beschreiben Sie den Unterschied zwischen einem 5/2-Wegeventil und einem 5/3-Wegeventil mit gesperrter Mittelstellung. Wann wird das 5/3-Wegeventil eingesetzt?",
+      "keypoints": [
+        "5/2: zwei Schaltstellungen, Zylinder fährt immer in eine Richtung",
+        "5/3: zusätzliche Mittelstellung",
+        "Gesperrte Mittelstellung: alle Anschlüsse zu, Zylinder bleibt stehen",
+        "Einsatz: Zylinder soll in Zwischenstellung oder bei Not-Halt anhalten"
+      ],
+      "explanation": "Ein 5/2-Wegeventil hat fünf Anschlüsse und zwei Schaltstellungen, der Zylinder fährt also entweder aus oder ein. Das 5/3-Wegeventil hat eine zusätzliche Mittelstellung, in die es meist durch Federn zurückkehrt. In der gesperrten Mittelstellung sind alle Anschlüsse geschlossen, die Luft im Zylinder ist eingeschlossen und er bleibt stehen. Das nutzt man, um Zwischenstellungen anzufahren oder den Zylinder bei Not-Halt bzw. Energieausfall anzuhalten. Wegen der Kompressibilität der Luft ist die Position aber nicht starr.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-f02",
+      "topic": "hydraulik",
+      "part": "FA",
+      "type": "free",
+      "text": "Beschreiben Sie Aufgabe und Funktion eines Druckbegrenzungsventils in einer Hydraulikanlage.",
+      "keypoints": [
+        "Schützt die Anlage vor zu hohem Druck",
+        "Ist im Ruhezustand geschlossen (Feder hält den Ventilkörper)",
+        "Öffnet bei Erreichen des eingestellten Drucks und leitet Öl zum Tank",
+        "Wird direkt hinter der Konstantpumpe angeordnet"
+      ],
+      "explanation": "Das Druckbegrenzungsventil ist das wichtigste Sicherheitsventil der Hydraulik. Es sitzt direkt hinter der Pumpe und ist normalerweise geschlossen, eine Feder drückt den Ventilkörper auf den Sitz. Erreicht der Druck den eingestellten Wert, wird die Federkraft überwunden, das Ventil öffnet und leitet den Förderstrom zum Tank. So wird der Systemdruck begrenzt, z. B. wenn ein Zylinder in der Endlage steht. Dabei wird Energie in Wärme umgewandelt.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-f03",
+      "topic": "hydraulik",
+      "part": "FA",
+      "type": "free",
+      "text": "Eine Hydraulikanlage wird im Betrieb zu heiß. Nennen Sie mögliche Ursachen.",
+      "keypoints": [
+        "Pumpe fördert lange über das Druckbegrenzungsventil (Energie wird zu Wärme)",
+        "Kühler verschmutzt oder ausgefallen",
+        "Zu wenig Öl im Tank",
+        "Innere Leckagen durch Verschleiß (Pumpe, Ventile, Zylinderdichtungen)",
+        "Falsches Öl bzw. falsche Viskosität"
+      ],
+      "explanation": "Jeder Druckabfall ohne Arbeit erzeugt Wärme. Typisch ist eine Konstantpumpe, die in Stillstandszeiten über das Druckbegrenzungsventil fördert statt über ein Umlaufventil drucklos zum Tank. Weitere Ursachen sind ein verschmutzter oder ausgefallener Kühler, zu wenig Öl im Tank (zu kurze Verweilzeit), innere Leckagen durch verschlissene Pumpe, Ventile oder Dichtungen und falsches Öl. Zu heißes Öl altert schnell und verliert Schmierfähigkeit.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "si-f05",
+      "topic": "sicherheit",
+      "part": "FA",
+      "type": "free",
+      "text": "Welche Anforderungen muss eine Zweihandschaltung an einer Presse erfüllen?",
+      "keypoints": [
+        "Beide Taster müssen gleichzeitig betätigt werden (innerhalb ca. 0,5 s)",
+        "Loslassen eines Tasters stoppt die gefährliche Bewegung",
+        "Neuer Zyklus erst nach Loslassen beider Taster",
+        "Taster so angeordnet, dass sie nicht mit einer Hand oder dem Ellbogen betätigt werden können",
+        "Sicherheitsabstand zur Gefahrstelle einhalten"
+      ],
+      "explanation": "Die Zweihandschaltung bindet beide Hände des Bedieners. Sie löst nur aus, wenn beide Taster praktisch gleichzeitig (innerhalb von etwa 0,5 s) betätigt werden. Lässt der Bediener einen Taster los, stoppt die gefährliche Bewegung. Für einen neuen Zyklus müssen erst beide Taster losgelassen werden. Die Taster sind so weit voneinander entfernt und geschützt, dass sie nicht mit einer Hand oder mit Hand und Ellbogen überbrückt werden können. Der Abstand zur Gefahrstelle muss so groß sein, dass die Bewegung stoppt, bevor eine Hand dort ankommt.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "si-f06",
+      "topic": "sicherheit",
+      "part": "FA",
+      "type": "free",
+      "text": "Wie wird eine trennende Schutztür an einer Maschine sicher überwacht?",
+      "keypoints": [
+        "Sicherheitsschalter mit Zwangsöffnung oder codierter Sensor",
+        "Auswertung über Sicherheitsschaltgerät bzw. Sicherheitssteuerung, oft zweikanalig",
+        "Öffnen der Tür stoppt gefährliche Bewegungen",
+        "Bei Nachlauf: Zuhaltung, Tür erst nach Stillstand freigeben",
+        "Manipulationsschutz und Schließen allein startet die Maschine nicht"
+      ],
+      "explanation": "Die Tür wird mit einem Sicherheitsschalter überwacht, z. B. mit Zwangsöffnung oder als codierter, schwer zu manipulierender Sensor. Die Auswertung übernimmt ein Sicherheitsschaltgerät oder eine Sicherheitssteuerung, oft zweikanalig mit Querschlusserkennung. Wird die Tür geöffnet, werden gefährliche Bewegungen sicher gestoppt. Läuft die Maschine nach, braucht man eine Zuhaltung, die die Tür erst bei Stillstand freigibt. Das Schließen der Tür allein darf keinen Start auslösen, dafür ist ein eigener Startbefehl nötig.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f01",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Erklären Sie das duale Ausbildungssystem. Welche Lernorte gibt es und welche Rechtsgrundlagen gelten jeweils?",
+      "keypoints": [
+        "Ausbildung an zwei Lernorten: Betrieb und Berufsschule",
+        "Betrieb: praktische Ausbildung nach Ausbildungsordnung und Ausbildungsrahmenplan",
+        "Berufsschule: Unterricht nach Rahmenlehrplan bzw. Schulgesetz der Länder",
+        "Berufsbildungsgesetz (BBiG) regelt das Ausbildungsverhältnis",
+        "Kammer (IHK) überwacht die Ausbildung und nimmt Prüfungen ab"
+      ],
+      "explanation": "Im dualen System lernt der Auszubildende an zwei Orten. Im Betrieb erfolgt die praktische Ausbildung nach der Ausbildungsordnung mit dem Ausbildungsrahmenplan (Bundesrecht, BBiG). In der Berufsschule wird nach dem Rahmenlehrplan unterrichtet, die Schulen fallen unter die Schulgesetze der Länder. Die zuständige Stelle, für Mechatroniker die IHK, überwacht die Ausbildung, führt das Verzeichnis der Ausbildungsverhältnisse und nimmt die Prüfungen ab. Manchmal kommen überbetriebliche Lehrgänge hinzu.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f02",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Nennen Sie wichtige Pflichten des Auszubildenden nach dem Berufsbildungsgesetz.",
+      "keypoints": [
+        "Lernpflicht: sich bemühen, die Fertigkeiten und Kenntnisse zu erwerben",
+        "Teilnahme an Berufsschule und Prüfungen",
+        "Weisungen befolgen und Betriebsordnung beachten",
+        "Sorgfaltspflicht bei Werkzeugen und Einrichtungen",
+        "Schweigepflicht über Betriebs- und Geschäftsgeheimnisse, Ausbildungsnachweis führen"
+      ],
+      "explanation": "Nach § 13 BBiG muss sich der Auszubildende bemühen, die nötige berufliche Handlungsfähigkeit zu erwerben. Er muss die Berufsschule besuchen und an Prüfungen teilnehmen, Weisungen der Ausbilder befolgen, die Betriebsordnung beachten, mit Werkzeugen und Maschinen sorgfältig umgehen und über Betriebs- und Geschäftsgeheimnisse schweigen. Außerdem muss er den Ausbildungsnachweis (Berichtsheft) führen, der Voraussetzung für die Prüfungszulassung ist.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f03",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Unter welchen Voraussetzungen kann ein Ausbildungsverhältnis gekündigt werden? (Rechtsstand Dezember 2026.)",
+      "keypoints": [
+        "In der Probezeit (1 bis 4 Monate) jederzeit ohne Frist und ohne Grund",
+        "Nach der Probezeit vom Betrieb nur fristlos aus wichtigem Grund",
+        "Auszubildender kann mit 4 Wochen Frist kündigen, wenn er die Ausbildung aufgibt oder wechselt",
+        "Kündigung muss schriftlich erfolgen, nach der Probezeit mit Angabe der Gründe"
+      ],
+      "explanation": "Nach § 22 BBiG kann das Ausbildungsverhältnis in der Probezeit, die zwischen einem und vier Monaten liegt, von beiden Seiten jederzeit ohne Frist gekündigt werden. Danach kann der Betrieb nur noch aus wichtigem Grund fristlos kündigen. Der Auszubildende kann mit einer Frist von vier Wochen kündigen, wenn er die Berufsausbildung aufgeben oder einen anderen Beruf erlernen will. Die Kündigung muss schriftlich erfolgen, nach der Probezeit unter Angabe der Gründe. Eine Kündigung per E-Mail oder WhatsApp ist unwirksam.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f04",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Wann gilt das Kündigungsschutzgesetz, und wann ist eine Kündigung danach sozial gerechtfertigt? (Rechtsstand Dezember 2026.)",
+      "keypoints": [
+        "Betrieb mit mehr als 10 Arbeitnehmern",
+        "Arbeitsverhältnis besteht länger als 6 Monate",
+        "Personenbedingte Gründe (z. B. lange Krankheit)",
+        "Verhaltensbedingte Gründe (meist nach Abmahnung)",
+        "Betriebsbedingte Gründe mit Sozialauswahl"
+      ],
+      "explanation": "Das Kündigungsschutzgesetz gilt in Betrieben mit mehr als zehn Arbeitnehmern (Teilzeitkräfte anteilig), wenn das Arbeitsverhältnis länger als sechs Monate besteht. Eine Kündigung ist dann nur wirksam, wenn sie sozial gerechtfertigt ist. Möglich sind personenbedingte Gründe (z. B. dauerhafte Krankheit), verhaltensbedingte Gründe (Pflichtverletzungen, in der Regel nach Abmahnung) oder betriebsbedingte Gründe (Wegfall des Arbeitsplatzes), bei denen eine Sozialauswahl nach Betriebszugehörigkeit, Alter, Unterhaltspflichten und Schwerbehinderung erfolgen muss. Gegen eine Kündigung kann innerhalb von drei Wochen beim Arbeitsgericht geklagt werden.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f05",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Nennen Sie Beispiele für Mitbestimmungs- und Mitwirkungsrechte des Betriebsrats.",
+      "keypoints": [
+        "Mitbestimmung bei Beginn und Ende der Arbeitszeit und Pausen",
+        "Mitbestimmung bei Urlaubsgrundsätzen und Urlaubsplan",
+        "Mitbestimmung bei technischen Einrichtungen zur Überwachung",
+        "Anhörung vor jeder Kündigung",
+        "Mitwirkung bei Einstellung, Versetzung und Eingruppierung"
+      ],
+      "explanation": "Echte Mitbestimmung (§ 87 BetrVG) hat der Betriebsrat in sozialen Angelegenheiten, z. B. Beginn und Ende der täglichen Arbeitszeit und der Pausen, Überstunden, Urlaubsgrundsätze, Einführung technischer Überwachungseinrichtungen und Fragen des Arbeits- und Gesundheitsschutzes. Ohne seine Zustimmung kann der Arbeitgeber hier nicht entscheiden. Bei Einstellungen, Versetzungen und Eingruppierungen kann er in Betrieben mit mehr als 20 Arbeitnehmern die Zustimmung aus bestimmten Gründen verweigern. Vor jeder Kündigung muss er angehört werden, sonst ist sie unwirksam.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f06",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Nennen Sie die fünf Zweige der gesetzlichen Sozialversicherung und wer die Beiträge zahlt.",
+      "keypoints": [
+        "Krankenversicherung",
+        "Pflegeversicherung",
+        "Rentenversicherung",
+        "Arbeitslosenversicherung",
+        "Unfallversicherung, Beiträge zahlt nur der Arbeitgeber (übrige Zweige etwa je zur Hälfte)"
+      ],
+      "explanation": "Die gesetzliche Sozialversicherung besteht aus Kranken-, Pflege-, Renten-, Arbeitslosen- und Unfallversicherung. Kranken-, Renten- und Arbeitslosenversicherung tragen Arbeitgeber und Arbeitnehmer grundsätzlich je zur Hälfte, beim Zusatzbeitrag der Krankenkasse ebenfalls. Bei der Pflegeversicherung zahlen Kinderlose ab 23 Jahren einen Zuschlag allein. Die Unfallversicherung (Berufsgenossenschaft) zahlt allein der Arbeitgeber.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f07",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Sie verletzen sich auf dem direkten Weg zur Arbeit. Wie ist das versichert und was müssen Sie tun?",
+      "keypoints": [
+        "Wegeunfall ist ein Arbeitsunfall und über die Berufsgenossenschaft versichert",
+        "Arbeitgeber sofort informieren",
+        "Durchgangsarzt (D-Arzt) aufsuchen",
+        "Arbeitgeber meldet den Unfall bei mehr als 3 Tagen Arbeitsunfähigkeit an die Berufsgenossenschaft"
+      ],
+      "explanation": "Unfälle auf dem direkten Weg zwischen Wohnung und Arbeitsstätte gelten als Wegeunfälle und sind wie Arbeitsunfälle über die gesetzliche Unfallversicherung (Berufsgenossenschaft) versichert. Man informiert sofort den Arbeitgeber und geht zu einem Durchgangsarzt. Führt der Unfall zu mehr als drei Kalendertagen Arbeitsunfähigkeit, muss der Arbeitgeber ihn der Berufsgenossenschaft melden. Umwege aus privaten Gründen können den Versicherungsschutz entfallen lassen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f08",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Was müssen Sie tun, wenn Sie krank werden und nicht zur Arbeit kommen können? (Rechtsstand Dezember 2026.)",
+      "keypoints": [
+        "Arbeitgeber unverzüglich, also am ersten Tag vor Arbeitsbeginn, informieren",
+        "Bei mehr als drei Kalendertagen ärztliche Feststellung der Arbeitsunfähigkeit spätestens am folgenden Arbeitstag",
+        "Arbeitgeber ruft die elektronische AU bei der Krankenkasse ab",
+        "Entgeltfortzahlung durch den Arbeitgeber bis zu 6 Wochen"
+      ],
+      "explanation": "Nach dem Entgeltfortzahlungsgesetz muss die Arbeitsunfähigkeit dem Arbeitgeber unverzüglich mitgeteilt werden, in der Regel am ersten Krankheitstag vor Arbeitsbeginn. Dauert sie länger als drei Kalendertage, muss sie spätestens am darauffolgenden Arbeitstag ärztlich festgestellt sein. Der Arbeitgeber kann auch früher eine Bescheinigung verlangen. Für gesetzlich Versicherte ruft der Arbeitgeber die elektronische Arbeitsunfähigkeitsbescheinigung (eAU) bei der Krankenkasse ab. Er zahlt den Lohn bis zu sechs Wochen weiter, danach zahlt die Krankenkasse Krankengeld.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f09",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Worin unterscheiden sich ein einfaches und ein qualifiziertes Arbeitszeugnis?",
+      "keypoints": [
+        "Einfaches Zeugnis: Art und Dauer der Tätigkeit",
+        "Qualifiziertes Zeugnis: zusätzlich Leistung und Verhalten",
+        "Qualifiziertes Zeugnis nur auf Verlangen des Arbeitnehmers",
+        "Zeugnis muss wohlwollend und wahr formuliert sein"
+      ],
+      "explanation": "Jeder Arbeitnehmer hat bei Ende des Arbeitsverhältnisses Anspruch auf ein schriftliches Zeugnis. Das einfache Zeugnis enthält Angaben zur Person sowie Art und Dauer der Tätigkeit. Das qualifizierte Zeugnis bewertet zusätzlich Leistung und Verhalten, es wird nur auf Verlangen ausgestellt. Das Zeugnis muss wahr und zugleich wohlwollend formuliert sein. Auszubildende erhalten nach § 16 BBiG ebenfalls ein Zeugnis.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f10",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Vergleichen Sie GmbH und Einzelunternehmen hinsichtlich Haftung, Gründung und Geschäftsführung.",
+      "keypoints": [
+        "Einzelunternehmer haftet unbeschränkt mit Privatvermögen",
+        "GmbH haftet nur mit dem Gesellschaftsvermögen",
+        "GmbH braucht mindestens 25 000 € Stammkapital und einen Notarvertrag",
+        "GmbH wird vom Geschäftsführer geleitet, Einzelunternehmen vom Inhaber"
+      ],
+      "explanation": "Der Einzelunternehmer führt das Geschäft allein und haftet unbeschränkt, also auch mit seinem Privatvermögen. Die Gründung ist einfach, es ist kein Mindestkapital nötig. Die GmbH ist eine juristische Person, sie haftet nur mit dem Gesellschaftsvermögen. Für die Gründung sind ein notariell beurkundeter Gesellschaftsvertrag, mindestens 25 000 € Stammkapital und die Eintragung ins Handelsregister nötig. Geleitet wird sie von einem oder mehreren Geschäftsführern, oberstes Organ ist die Gesellschafterversammlung.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f11",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Welche Abzüge werden vom Bruttolohn eines Arbeitnehmers einbehalten?",
+      "keypoints": [
+        "Lohnsteuer",
+        "Ggf. Kirchensteuer und Solidaritätszuschlag (nur bei hohem Einkommen)",
+        "Arbeitnehmeranteile zur Kranken-, Pflege-, Renten- und Arbeitslosenversicherung",
+        "Bruttolohn minus Abzüge ergibt den Nettolohn"
+      ],
+      "explanation": "Der Arbeitgeber behält vom Bruttolohn die Lohnsteuer ein, abhängig von Steuerklasse und Einkommen, gegebenenfalls Kirchensteuer und den Solidaritätszuschlag, der nur noch bei hohen Einkommen anfällt. Dazu kommen die Arbeitnehmeranteile zur Kranken-, Pflege-, Renten- und Arbeitslosenversicherung. Der Rest ist der Nettolohn. Weitere Abzüge wie vermögenswirksame Leistungen oder Vorschüsse ergeben den Auszahlungsbetrag.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f12",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Was versteht man unter Tarifautonomie und Friedenspflicht?",
+      "keypoints": [
+        "Tarifautonomie: Gewerkschaften und Arbeitgeber handeln Tarifverträge ohne Staat aus",
+        "Grundlage: Koalitionsfreiheit im Grundgesetz (Art. 9)",
+        "Friedenspflicht: Während der Laufzeit eines Tarifvertrags keine Streiks zu geregelten Inhalten",
+        "Streik ist erst nach Ablauf und meist nach Urabstimmung zulässig (Warnstreiks während Verhandlungen)"
+      ],
+      "explanation": "Tarifautonomie bedeutet, dass Gewerkschaften und Arbeitgeberverbände Löhne und Arbeitsbedingungen selbst ohne Einmischung des Staates in Tarifverträgen regeln. Grundlage ist die Koalitionsfreiheit in Artikel 9 des Grundgesetzes. Während ein Tarifvertrag gilt, besteht Friedenspflicht: Für die darin geregelten Punkte darf nicht gestreikt werden. Erst nach Ablauf sind Arbeitskämpfe erlaubt, oft beginnend mit Warnstreiks, ein unbefristeter Streik wird meist per Urabstimmung beschlossen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f13",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Nennen Sie Maßnahmen, mit denen Sie an Ihrem Arbeitsplatz zum Umweltschutz und zur Nachhaltigkeit beitragen können.",
+      "keypoints": [
+        "Abfälle trennen und Gefahrstoffe richtig entsorgen (Öl, Batterien, Elektroschrott)",
+        "Energie sparen: Druckluftleckagen beseitigen, Maschinen im Leerlauf abschalten",
+        "Materialverbrauch und Verschnitt verringern",
+        "Wiederverwenden bzw. instand setzen statt wegwerfen"
+      ],
+      "explanation": "Abfälle werden nach Vorgaben getrennt, Altöl, Kühlschmierstoffe, Batterien und Elektroschrott fachgerecht entsorgt. Energie lässt sich sparen, z. B. durch Beseitigen von Druckluftleckagen, Abschalten von Maschinen und Beleuchtung bei Stillstand und effiziente Antriebe. Durch gute Planung wird weniger Material verschwendet. Instandsetzen und Wiederverwenden schont Ressourcen. Verbesserungsvorschläge können über das betriebliche Vorschlagswesen eingebracht werden.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f14",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Wie kommt ein Kaufvertrag zustande, und welche Pflichten haben Käufer und Verkäufer?",
+      "keypoints": [
+        "Zwei übereinstimmende Willenserklärungen: Antrag und Annahme",
+        "Verkäufer: Ware mangelfrei übergeben und Eigentum verschaffen",
+        "Käufer: Kaufpreis zahlen und Ware abnehmen",
+        "Werbung ist meist nur eine Aufforderung zur Abgabe eines Angebots"
+      ],
+      "explanation": "Ein Kaufvertrag entsteht durch zwei übereinstimmende Willenserklärungen: Antrag (Angebot) und Annahme. Ein Katalog oder eine Werbeanzeige ist in der Regel noch kein Angebot, sondern eine Aufforderung, ein Angebot abzugeben. Der Verkäufer muss die Ware frei von Mängeln übergeben und dem Käufer das Eigentum verschaffen. Der Käufer muss den Kaufpreis zahlen und die Ware abnehmen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f15",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Ein neu gekauftes Messgerät ist defekt. Welche Rechte haben Sie gegenüber dem Verkäufer, und in welcher Reihenfolge? (Rechtsstand Dezember 2026.)",
+      "keypoints": [
+        "Zuerst Nacherfüllung: Reparatur oder Ersatzlieferung",
+        "Wenn Nacherfüllung fehlschlägt: Rücktritt oder Minderung",
+        "Zusätzlich ggf. Schadensersatz",
+        "Gewährleistungsfrist in der Regel 2 Jahre",
+        "Zwischen Kaufleuten: Mangel unverzüglich rügen"
+      ],
+      "explanation": "Bei einem Sachmangel hat der Käufer zunächst Anspruch auf Nacherfüllung, also Reparatur oder Lieferung einer mangelfreien Sache. Schlägt die Nacherfüllung fehl, wird sie verweigert oder ist sie unzumutbar, kann er vom Vertrag zurücktreten oder den Preis mindern, bei Verschulden zusätzlich Schadensersatz verlangen. Die gesetzliche Gewährleistung beträgt bei neuen Sachen in der Regel zwei Jahre. Sind beide Seiten Kaufleute, muss die Ware unverzüglich geprüft und ein Mangel sofort gerügt werden (§ 377 HGB), sonst gehen die Rechte verloren.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f16",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Welche Möglichkeiten der beruflichen Weiterbildung haben Sie nach der Ausbildung zum Mechatroniker?",
+      "keypoints": [
+        "Anpassungsweiterbildung: Lehrgänge, Herstellerschulungen",
+        "Aufstiegsweiterbildung: Industriemeister oder Staatlich geprüfter Techniker",
+        "Studium, z. B. Bachelor (auch berufsbegleitend)",
+        "Förderung z. B. durch Aufstiegs-BAföG"
+      ],
+      "explanation": "Mit Anpassungsweiterbildungen hält man sein Wissen aktuell, z. B. durch Lehrgänge zu neuen Steuerungen oder Herstellerschulungen. Aufstiegsweiterbildungen führen zu höheren Positionen, z. B. Industriemeister Mechatronik oder Elektrotechnik, Staatlich geprüfter Techniker oder Berufspädagoge. Auch ein Studium ist möglich, mit Meister- oder Technikerabschluss oft ohne Abitur, auch berufsbegleitend oder dual. Finanziell unterstützt werden diese Wege z. B. durch das Aufstiegs-BAföG oder Stipendien.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f17",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Welche Aufgaben hat die Jugend- und Auszubildendenvertretung (JAV), und wann kann sie gewählt werden?",
+      "keypoints": [
+        "Vertritt Jugendliche unter 18 und Auszubildende unter 25 im Betrieb",
+        "Wahl in Betrieben mit mindestens 5 solchen Beschäftigten und einem Betriebsrat",
+        "Gewählt für 2 Jahre",
+        "Arbeitet über den Betriebsrat, setzt sich z. B. für gute Ausbildung und Übernahme ein"
+      ],
+      "explanation": "Die JAV vertritt die Interessen der Arbeitnehmer unter 18 Jahren und der Auszubildenden unter 25 Jahren. Sie kann in Betrieben gewählt werden, in denen mindestens fünf solcher Beschäftigten arbeiten und ein Betriebsrat besteht. Die Amtszeit beträgt zwei Jahre. Die JAV handelt nicht direkt gegenüber dem Arbeitgeber, sondern über den Betriebsrat. Sie achtet z. B. auf die Einhaltung des Jugendarbeitsschutzes und der Ausbildungsordnung und setzt sich für Übernahme nach der Ausbildung ein.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f18",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Was besagt das ökonomische Prinzip? Erklären Sie Maximal- und Minimalprinzip an einem Beispiel aus dem Betrieb.",
+      "keypoints": [
+        "Wirtschaften mit knappen Mitteln, möglichst günstiges Verhältnis von Aufwand und Ertrag",
+        "Maximalprinzip: mit gegebenen Mitteln möglichst viel erreichen",
+        "Minimalprinzip: ein festes Ziel mit möglichst wenig Mitteln erreichen",
+        "Passendes Beispiel aus dem Betrieb"
+      ],
+      "explanation": "Weil Mittel knapp sind, soll ein möglichst günstiges Verhältnis zwischen Aufwand und Ergebnis erreicht werden. Beim Maximalprinzip ist der Einsatz vorgegeben und das Ergebnis soll maximal sein, z. B. in einer Schicht mit vorhandenem Personal möglichst viele Teile fertigen. Beim Minimalprinzip ist das Ziel fest und der Aufwand soll minimal sein, z. B. einen Auftrag über 500 Teile mit möglichst wenig Material und Energie fertigen. Beide gleichzeitig (mit minimalem Einsatz maximalen Ertrag) ist nicht möglich.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f19",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Welche Regeln gelten nach dem Arbeitszeitgesetz für volljährige Arbeitnehmer bei Arbeitszeit, Pausen und Ruhezeit? (Rechtsstand Dezember 2026.)",
+      "keypoints": [
+        "Werktägliche Arbeitszeit grundsätzlich 8 Stunden, bis 10 Stunden mit Ausgleich",
+        "Pausen: 30 Minuten bei mehr als 6 Stunden, 45 Minuten bei mehr als 9 Stunden",
+        "Ruhezeit mindestens 11 Stunden zwischen zwei Arbeitstagen",
+        "Sonn- und Feiertage grundsätzlich arbeitsfrei, Ausnahmen geregelt"
+      ],
+      "explanation": "Die werktägliche Arbeitszeit darf 8 Stunden nicht überschreiten. Sie kann auf bis zu 10 Stunden verlängert werden, wenn innerhalb von sechs Monaten im Durchschnitt 8 Stunden werktäglich nicht überschritten werden. Bei mehr als 6 Stunden Arbeit sind mindestens 30 Minuten Pause vorgeschrieben, bei mehr als 9 Stunden 45 Minuten, aufteilbar in Abschnitte von mindestens 15 Minuten. Zwischen zwei Arbeitstagen müssen mindestens 11 Stunden ununterbrochene Ruhezeit liegen. Sonn- und Feiertagsarbeit ist grundsätzlich verboten, mit Ausnahmen z. B. für durchlaufende Produktionen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-f20",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "free",
+      "text": "Welche Bedeutung hat der Datenschutz am Arbeitsplatz? Nennen Sie Regeln für den Umgang mit Daten.",
+      "keypoints": [
+        "Personenbezogene Daten sind durch DSGVO und BDSG geschützt",
+        "Daten nur für den vorgesehenen Zweck verwenden und nicht weitergeben",
+        "Passwörter geheim halten, Bildschirm sperren",
+        "Keine fremden Datenträger anschließen, Vorsicht bei Phishing-Mails",
+        "Betriebs- und Kundendaten vertraulich behandeln"
+      ],
+      "explanation": "Personenbezogene Daten von Kollegen, Kunden und Lieferanten sind durch die Datenschutz-Grundverordnung und das Bundesdatenschutzgesetz geschützt. Sie dürfen nur für den vorgesehenen Zweck verarbeitet und nicht unbefugt weitergegeben werden. Zur Datensicherheit gehört, Passwörter geheim zu halten, den Bildschirm beim Verlassen zu sperren, keine unbekannten USB-Sticks anzuschließen und bei verdächtigen E-Mails vorsichtig zu sein. Das betrifft auch Anlagen: Fernwartungszugänge und SPS-Programme sind vor unbefugtem Zugriff zu schützen.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r01",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Verbraucher nimmt an 230 V einen Strom von 0,5 A auf. Wie groß ist sein Widerstand?",
+      "answer": 460,
+      "unit": "Ω",
+      "explanation": "R = U / I = 230 V / 0,5 A = 460 Ω.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r02",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Drei Widerstände mit 100 Ω, 220 Ω und 330 Ω sind in Reihe geschaltet. Wie groß ist der Gesamtwiderstand?",
+      "answer": 650,
+      "unit": "Ω",
+      "explanation": "In Reihe addieren sich die Widerstände: 100 Ω + 220 Ω + 330 Ω = 650 Ω.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r03",
+      "topic": "elektro",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Zwei Widerstände mit 60 Ω und 40 Ω sind parallel geschaltet. Wie groß ist der Ersatzwiderstand?",
+      "answer": 24,
+      "unit": "Ω",
+      "explanation": "Für zwei parallele Widerstände gilt R = R1 · R2 / (R1 + R2) = 60 · 40 / 100 Ω = 2400 / 100 Ω = 24 Ω. Der Ersatzwiderstand ist immer kleiner als der kleinste Einzelwiderstand.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r04",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Heizwiderstand nimmt an 230 V einen Strom von 10 A auf. Welche Leistung hat er?",
+      "answer": 2300,
+      "unit": "W",
+      "explanation": "P = U · I = 230 V · 10 A = 2300 W = 2,3 kW.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r05",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Verbraucher ist über eine 50 m lange Kupferleitung (Hin- und Rückleiter, je 1,5 mm²) angeschlossen. Leitfähigkeit Kupfer κ = 56 m/(Ω·mm²). Wie groß ist der Leitungswiderstand (beide Leiter zusammen)?",
+      "answer": 1.19,
+      "unit": "Ω",
+      "tolerance": 0.02,
+      "explanation": "Leiterlänge gesamt l = 2 · 50 m = 100 m.\nR = l / (κ · A) = 100 m / (56 m/(Ω·mm²) · 1,5 mm²) = 100 / 84 Ω ≈ 1,19 Ω.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r06",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Leitung hat einen Gesamtwiderstand (Hin- und Rückleiter) von 0,6 Ω. Wie groß ist der Spannungsfall bei einem Strom von 10 A?",
+      "answer": 6,
+      "unit": "V",
+      "explanation": "ΔU = I · R = 10 A · 0,6 Ω = 6 V. Bei 230 V sind das etwa 2,6 %, das liegt innerhalb der üblichen Grenze von 3 % für Endstromkreise.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r07",
+      "topic": "elektro",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Drehstromverbraucher nimmt bei 400 V einen Strom von 10 A auf, cos φ = 0,85. Wie groß ist die Wirkleistung?",
+      "answer": 5889,
+      "unit": "W",
+      "tolerance": 30,
+      "explanation": "P = √3 · U · I · cos φ = 1,732 · 400 V · 10 A · 0,85 ≈ 5889 W ≈ 5,9 kW.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r08",
+      "topic": "elektro",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Wie groß ist die Strangspannung an einem in Stern geschalteten Verbraucher im 400-V-Drehstromnetz?",
+      "answer": 231,
+      "unit": "V",
+      "tolerance": 1,
+      "explanation": "U_Strang = U_Leiter / √3 = 400 V / 1,732 ≈ 231 V. Deshalb liegt zwischen Außenleiter und Neutralleiter etwa 230 V.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r09",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Maschine mit 2 kW Leistungsaufnahme läuft 8 Stunden am Tag an 220 Arbeitstagen. Der Strompreis beträgt 0,25 € pro kWh. Wie hoch sind die jährlichen Energiekosten?",
+      "answer": 880,
+      "unit": "€",
+      "tolerance": 1,
+      "explanation": "Energie W = P · t = 2 kW · 8 h · 220 = 3520 kWh.\nKosten = 3520 kWh · 0,25 €/kWh = 880 €.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r10",
+      "topic": "elektro",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Kondensator mit 100 µF wird über einen Widerstand von 10 kΩ geladen. Wie groß ist die Zeitkonstante τ?",
+      "answer": 1,
+      "unit": "s",
+      "tolerance": 0.01,
+      "explanation": "τ = R · C = 10 000 Ω · 0,0001 F = 1 s. Nach etwa 5 τ = 5 s ist der Kondensator praktisch voll geladen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r11",
+      "topic": "elektro",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Transformator hat primär 1000 Windungen und wird mit 230 V betrieben. Wie viele Windungen braucht die Sekundärwicklung für 24 V (Leerlauf, verlustfrei)?",
+      "answer": 104,
+      "unit": "Windungen",
+      "tolerance": 1,
+      "explanation": "U1 / U2 = N1 / N2, also N2 = N1 · U2 / U1 = 1000 · 24 V / 230 V ≈ 104 Windungen.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r12",
+      "topic": "elektro",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein unbelasteter Spannungsteiler aus R1 = 10 kΩ und R2 = 2 kΩ liegt an 24 V. Welche Spannung liegt an R2?",
+      "answer": 4,
+      "unit": "V",
+      "explanation": "Strom I = 24 V / 12 kΩ = 2 mA.\nU2 = I · R2 = 2 mA · 2 kΩ = 4 V. Kurz: U2 = U · R2 / (R1 + R2) = 24 V · 2 / 12 = 4 V.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r13",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine LED (Durchlassspannung 2 V, Strom 10 mA) soll an 24 V betrieben werden. Wie groß muss der Vorwiderstand sein?",
+      "answer": 2200,
+      "unit": "Ω",
+      "explanation": "Am Vorwiderstand liegen 24 V - 2 V = 22 V.\nR = 22 V / 0,01 A = 2200 Ω = 2,2 kΩ.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r14",
+      "topic": "elektro",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Drehstromverbraucher nimmt bei 400 V einen Strom von 16 A auf. Wie groß ist die Scheinleistung in kVA?",
+      "answer": 11.09,
+      "unit": "kVA",
+      "tolerance": 0.1,
+      "explanation": "S = √3 · U · I = 1,732 · 400 V · 16 A ≈ 11 085 VA ≈ 11,09 kVA.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "el-r15",
+      "topic": "elektro",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Gerät nimmt 5 kW auf und gibt 4,3 kW ab. Wie groß ist sein Wirkungsgrad?",
+      "answer": 86,
+      "unit": "%",
+      "tolerance": 0.5,
+      "explanation": "η = P_ab / P_zu = 4,3 kW / 5 kW = 0,86 = 86 %. Die Verluste von 0,7 kW werden zu Wärme.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r01",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Wie groß ist die synchrone Drehzahl eines vierpoligen Drehstrommotors (Polpaarzahl p = 2) am 50-Hz-Netz?",
+      "answer": 1500,
+      "unit": "1/min",
+      "explanation": "n_s = f · 60 / p = 50 Hz · 60 s/min / 2 = 1500 1/min.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r02",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Asynchronmotor mit der synchronen Drehzahl 1500 1/min läuft mit 1440 1/min. Wie groß ist der Schlupf?",
+      "answer": 4,
+      "unit": "%",
+      "tolerance": 0.1,
+      "explanation": "s = (n_s - n) / n_s = (1500 - 1440) / 1500 = 60 / 1500 = 0,04 = 4 %.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r03",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Motor gibt 5,5 kW bei 1450 1/min ab. Wie groß ist das Drehmoment an der Welle?",
+      "answer": 36.2,
+      "unit": "Nm",
+      "tolerance": 0.4,
+      "explanation": "M = 9550 · P / n = 9550 · 5,5 kW / 1450 1/min ≈ 36,2 Nm. (Herleitung: P = 2π · n · M, mit n in 1/s.)",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r04",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Motor dreht mit 1450 1/min, das nachgeschaltete Getriebe hat die Übersetzung i = 20. Wie schnell dreht die Abtriebswelle?",
+      "answer": 72.5,
+      "unit": "1/min",
+      "explanation": "n2 = n1 / i = 1450 1/min / 20 = 72,5 1/min.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r05",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Getriebe mit i = 10 und Wirkungsgrad η = 0,9 wird mit 20 Nm angetrieben. Welches Drehmoment steht am Abtrieb zur Verfügung?",
+      "answer": 180,
+      "unit": "Nm",
+      "explanation": "M2 = M1 · i · η = 20 Nm · 10 · 0,9 = 180 Nm. Ein Getriebe untersetzt die Drehzahl und erhöht dabei das Moment, abzüglich der Verluste.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r06",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein vierpoliger Motor (p = 2) wird vom Frequenzumrichter mit 35 Hz gespeist. Wie groß ist die synchrone Drehzahl?",
+      "answer": 1050,
+      "unit": "1/min",
+      "explanation": "n_s = f · 60 / p = 35 · 60 / 2 = 1050 1/min. Die tatsächliche Drehzahl liegt um den Schlupf darunter.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r07",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Eine Förderbandtrommel mit 200 mm Durchmesser dreht mit 60 1/min. Wie schnell läuft das Band?",
+      "answer": 0.63,
+      "unit": "m/s",
+      "tolerance": 0.01,
+      "explanation": "v = π · d · n = 3,1416 · 0,2 m · 60 1/min = 37,7 m/min.\n37,7 m/min / 60 = 0,63 m/s.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r08",
+      "topic": "antriebe",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Motor gibt 7,5 kW mechanische Leistung ab, sein Wirkungsgrad beträgt 88 %. Welche elektrische Leistung nimmt er auf?",
+      "answer": 8.52,
+      "unit": "kW",
+      "tolerance": 0.05,
+      "explanation": "P_zu = P_ab / η = 7,5 kW / 0,88 ≈ 8,52 kW.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r09",
+      "topic": "antriebe",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Drehstrommotor hat 4 kW Nennleistung, U = 400 V, cos φ = 0,82 und η = 0,86. Wie groß ist sein Nennstrom?",
+      "answer": 8.19,
+      "unit": "A",
+      "tolerance": 0.1,
+      "explanation": "Aufgenommene Leistung P1 = P2 / η = 4000 W / 0,86 = 4651 W.\nI = P1 / (√3 · U · cos φ) = 4651 W / (1,732 · 400 V · 0,82) ≈ 8,19 A.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "an-r10",
+      "topic": "antriebe",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Riementrieb hat eine treibende Scheibe mit 100 mm und eine getriebene Scheibe mit 250 mm Durchmesser. Der Motor dreht mit 1450 1/min. Wie schnell dreht die getriebene Scheibe?",
+      "answer": 580,
+      "unit": "1/min",
+      "explanation": "n1 · d1 = n2 · d2, also n2 = 1450 1/min · 100 mm / 250 mm = 580 1/min.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-r01",
+      "topic": "pneumatik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Zylinder mit 50 mm Kolbendurchmesser wird mit 6 bar betrieben. Wie groß ist die theoretische Ausfahrkraft (ohne Reibung)?",
+      "answer": 1178,
+      "unit": "N",
+      "tolerance": 12,
+      "explanation": "A = π · d² / 4 = π · (50 mm)² / 4 ≈ 1963 mm².\n6 bar = 0,6 N/mm².\nF = p · A = 0,6 N/mm² · 1963 mm² ≈ 1178 N.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-r02",
+      "topic": "pneumatik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Zylinder hat 50 mm Kolbendurchmesser und 20 mm Kolbenstangendurchmesser. Wie groß ist die theoretische Einfahrkraft bei 6 bar?",
+      "answer": 990,
+      "unit": "N",
+      "tolerance": 10,
+      "explanation": "Ringfläche A = π / 4 · (50² - 20²) mm² = π / 4 · 2100 mm² ≈ 1649 mm².\nF = 0,6 N/mm² · 1649 mm² ≈ 990 N. Beim Einfahren ist die Kraft kleiner, weil die Stangenfläche fehlt.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-r03",
+      "topic": "pneumatik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Zylinder soll bei 6 bar eine Kraft von 2000 N aufbringen (Reibung vernachlässigt). Welcher Kolbendurchmesser ist mindestens nötig?",
+      "answer": 65.1,
+      "unit": "mm",
+      "tolerance": 0.7,
+      "explanation": "A = F / p = 2000 N / 0,6 N/mm² ≈ 3333 mm².\nd = √(4 · A / π) = √(4244 mm²) ≈ 65,1 mm. Gewählt wird die nächste Normgröße, z. B. 80 mm, auch wegen Reibung und Reserve.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-r04",
+      "topic": "pneumatik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Zylinder mit 40 mm Kolbendurchmesser und 200 mm Hub wird mit 6 bar Überdruck betrieben. Wie viel Liter angesaugte Luft (Normaldruck) verbraucht ein Ausfahrhub?",
+      "answer": 1.76,
+      "unit": "l",
+      "tolerance": 0.03,
+      "explanation": "Hubvolumen V = π / 4 · (4 cm)² · 20 cm ≈ 251 cm³.\nVerdichtungsverhältnis bei 6 bar Überdruck: (6 + 1) / 1 = 7.\nLuftverbrauch = 251 cm³ · 7 ≈ 1759 cm³ ≈ 1,76 l.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-r05",
+      "topic": "pneumatik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Wie viel Kilopascal (kPa) entsprechen 6 bar?",
+      "answer": 600,
+      "unit": "kPa",
+      "explanation": "1 bar = 100 000 Pa = 100 kPa, also 6 bar = 600 kPa = 0,6 MPa = 0,6 N/mm².",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-r06",
+      "topic": "pneumatik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Zylinder mit 63 mm Kolbendurchmesser arbeitet mit 6 bar. Durch Reibung gehen 10 % der Kraft verloren. Wie groß ist die wirksame Ausfahrkraft?",
+      "answer": 1683,
+      "unit": "N",
+      "tolerance": 17,
+      "explanation": "A = π · (63 mm)² / 4 ≈ 3117 mm².\nF_theor = 0,6 N/mm² · 3117 mm² ≈ 1870 N.\nF_wirk = 1870 N · 0,9 ≈ 1683 N.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-r07",
+      "topic": "pneumatik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Manometer zeigt 6 bar Überdruck an, der Luftdruck beträgt 1 bar. Wie groß ist der absolute Druck?",
+      "answer": 7,
+      "unit": "bar",
+      "explanation": "p_abs = p_e + p_amb = 6 bar + 1 bar = 7 bar. Manometer zeigen in der Regel den Überdruck an.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "pn-r08",
+      "topic": "pneumatik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Zylinder fährt 300 mm Hub in 1,5 s aus. Wie groß ist die mittlere Kolbengeschwindigkeit?",
+      "answer": 0.2,
+      "unit": "m/s",
+      "explanation": "v = s / t = 0,3 m / 1,5 s = 0,2 m/s.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-r01",
+      "topic": "hydraulik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Hydraulikzylinder mit 100 mm Kolbendurchmesser soll 50 kN Kraft erzeugen. Welcher Druck ist nötig (ohne Verluste)?",
+      "answer": 63.7,
+      "unit": "bar",
+      "tolerance": 0.7,
+      "explanation": "A = π · (100 mm)² / 4 ≈ 7854 mm².\np = F / A = 50 000 N / 7854 mm² ≈ 6,37 N/mm² = 63,7 bar (1 N/mm² = 10 bar).",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-r02",
+      "topic": "hydraulik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Eine Pumpe fördert 20 l/min in einen Zylinder mit 50 mm Kolbendurchmesser. Mit welcher Geschwindigkeit fährt der Kolben aus?",
+      "answer": 0.17,
+      "unit": "m/s",
+      "tolerance": 0.005,
+      "explanation": "A = π · (5 cm)² / 4 ≈ 19,63 cm².\nQ = 20 l/min = 20 000 cm³/min.\nv = Q / A = 20 000 / 19,63 cm/min ≈ 1019 cm/min ≈ 10,2 m/min ≈ 0,17 m/s.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-r03",
+      "topic": "hydraulik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Eine Zahnradpumpe hat ein Verdrängungsvolumen von 10 cm³ pro Umdrehung und wird mit 1450 1/min angetrieben. Wie groß ist der theoretische Förderstrom?",
+      "answer": 14.5,
+      "unit": "l/min",
+      "explanation": "Q = V · n = 10 cm³ · 1450 1/min = 14 500 cm³/min = 14,5 l/min.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-r04",
+      "topic": "hydraulik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Eine Hydraulikanlage arbeitet mit 100 bar und 30 l/min. Wie groß ist die hydraulische Leistung?",
+      "answer": 5,
+      "unit": "kW",
+      "tolerance": 0.05,
+      "explanation": "P = p · Q. Mit p in bar und Q in l/min gilt die Zahlenwertgleichung P [kW] = p · Q / 600.\nP = 100 · 30 / 600 kW = 5 kW.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-r05",
+      "topic": "hydraulik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Pumpe soll 20 l/min bei 150 bar liefern, der Gesamtwirkungsgrad beträgt 0,8. Welche Antriebsleistung braucht der Motor?",
+      "answer": 6.25,
+      "unit": "kW",
+      "tolerance": 0.06,
+      "explanation": "Hydraulische Leistung P = 150 · 20 / 600 kW = 5 kW.\nAntriebsleistung P_an = 5 kW / 0,8 = 6,25 kW.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-r06",
+      "topic": "hydraulik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Bei einer hydraulischen Presse hat der Pumpenkolben 20 mm, der Arbeitskolben 200 mm Durchmesser. Auf den Pumpenkolben wirken 100 N. Welche Kraft erzeugt der Arbeitskolben?",
+      "answer": 10000,
+      "unit": "N",
+      "explanation": "Der Druck ist überall gleich, die Kräfte verhalten sich wie die Flächen.\nFlächenverhältnis = (200 / 20)² = 100.\nF2 = 100 N · 100 = 10 000 N = 10 kN.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-r07",
+      "topic": "hydraulik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Wie viel Liter Öl braucht ein Zylinder mit 80 mm Kolbendurchmesser und 500 mm Hub zum Ausfahren?",
+      "answer": 2.51,
+      "unit": "l",
+      "tolerance": 0.03,
+      "explanation": "V = π / 4 · (8 cm)² · 50 cm ≈ 50,27 cm² · 50 cm ≈ 2513 cm³ ≈ 2,51 l.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "hy-r08",
+      "topic": "hydraulik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Zylinder mit 80 mm Kolbendurchmesser und 500 mm Hub wird mit 15 l/min versorgt. Wie lange dauert das Ausfahren?",
+      "answer": 10.1,
+      "unit": "s",
+      "tolerance": 0.2,
+      "explanation": "Ölvolumen V ≈ 2,51 l (π / 4 · 8² cm² · 50 cm).\nt = V / Q = 2,51 l / 15 l/min ≈ 0,168 min ≈ 10,1 s.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r01",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Bohrung hat das Nennmaß 40 mm, das obere Abmaß +0,025 mm und das untere Abmaß 0 mm. Wie groß ist das Höchstmaß?",
+      "answer": 40.025,
+      "unit": "mm",
+      "tolerance": 0.0005,
+      "explanation": "Höchstmaß = Nennmaß + oberes Abmaß = 40 mm + 0,025 mm = 40,025 mm. Mindestmaß = 40,000 mm, Toleranz = 0,025 mm.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r02",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Bohrung 40 mm mit Abmaßen +0,025 / 0, Welle 40 mm mit Abmaßen -0,009 / -0,025. Wie groß ist das Höchstspiel?",
+      "answer": 0.05,
+      "unit": "mm",
+      "tolerance": 0.0005,
+      "explanation": "Höchstspiel = Höchstmaß Bohrung - Mindestmaß Welle = 40,025 mm - 39,975 mm = 0,050 mm.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r03",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Bohrung 40 mm mit Abmaßen +0,025 / 0, Welle 40 mm mit Abmaßen -0,009 / -0,025. Wie groß ist das Mindestspiel?",
+      "answer": 0.009,
+      "unit": "mm",
+      "tolerance": 0.0005,
+      "explanation": "Mindestspiel = Mindestmaß Bohrung - Höchstmaß Welle = 40,000 mm - 39,991 mm = 0,009 mm. Da beide Werte positiv sind, ist es eine Spielpassung.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r04",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine 2 m lange Stahlschiene (α = 0,000012 1/K) erwärmt sich um 50 K. Um wie viel Millimeter verlängert sie sich?",
+      "answer": 1.2,
+      "unit": "mm",
+      "tolerance": 0.01,
+      "explanation": "Δl = l · α · Δt = 2000 mm · 0,000012 1/K · 50 K = 1,2 mm.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r05",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "An einem Hebel wirkt eine Kraft von 200 N im Abstand von 0,5 m vom Drehpunkt. Welche Kraft kann auf der anderen Seite im Abstand von 0,1 m gehalten werden?",
+      "answer": 1000,
+      "unit": "N",
+      "explanation": "Hebelgesetz: F1 · l1 = F2 · l2.\nF2 = 200 N · 0,5 m / 0,1 m = 1000 N.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r06",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Welle mit 40 mm Durchmesser wird mit 800 1/min gedreht. Wie groß ist die Schnittgeschwindigkeit?",
+      "answer": 100.5,
+      "unit": "m/min",
+      "tolerance": 1,
+      "explanation": "v_c = π · d · n = 3,1416 · 0,04 m · 800 1/min ≈ 100,5 m/min.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r07",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Mit einem 10-mm-Bohrer soll mit einer Schnittgeschwindigkeit von 25 m/min gebohrt werden. Welche Drehzahl ist einzustellen?",
+      "answer": 796,
+      "unit": "1/min",
+      "tolerance": 8,
+      "explanation": "n = v_c / (π · d) = 25 000 mm/min / (3,1416 · 10 mm) ≈ 796 1/min. An der Maschine wählt man die nächstkleinere Stufe.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r08",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Rundstab mit 20 mm Durchmesser wird mit 10 kN auf Zug belastet. Wie groß ist die Zugspannung?",
+      "answer": 31.8,
+      "unit": "N/mm²",
+      "tolerance": 0.3,
+      "explanation": "A = π · (20 mm)² / 4 ≈ 314 mm².\nσ = F / A = 10 000 N / 314 mm² ≈ 31,8 N/mm².",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r09",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Stahlklotz misst 100 mm × 50 mm × 20 mm, die Dichte von Stahl beträgt 7,85 g/cm³. Wie schwer ist er?",
+      "answer": 0.785,
+      "unit": "kg",
+      "tolerance": 0.005,
+      "explanation": "V = 10 cm · 5 cm · 2 cm = 100 cm³.\nm = ρ · V = 7,85 g/cm³ · 100 cm³ = 785 g = 0,785 kg.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "me-r10",
+      "topic": "mechanik",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Last von 50 kg wird 2 m hoch gehoben (g = 9,81 m/s²). Welche Hubarbeit wird verrichtet?",
+      "answer": 981,
+      "unit": "J",
+      "tolerance": 5,
+      "explanation": "W = m · g · h = 50 kg · 9,81 m/s² · 2 m = 981 J (Nm).",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-r01",
+      "topic": "sps",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Temperaturtransmitter liefert 4 bis 20 mA für 0 bis 150 °C. Die SPS misst 10 mA. Welche Temperatur liegt an?",
+      "answer": 56.25,
+      "unit": "°C",
+      "tolerance": 0.3,
+      "explanation": "Spanne: 16 mA für 150 °C.\n10 mA - 4 mA = 6 mA.\nT = 6 / 16 · 150 °C = 56,25 °C.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-r02",
+      "topic": "sps",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Eine Analogbaugruppe liefert den Rohwert 0 bis 27 648 für einen Messbereich von 0 bis 10 bar. Welcher Druck entspricht dem Rohwert 13 824?",
+      "answer": 5,
+      "unit": "bar",
+      "tolerance": 0.05,
+      "explanation": "p = 13 824 / 27 648 · 10 bar = 0,5 · 10 bar = 5 bar.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-r03",
+      "topic": "sps",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Welchen Dezimalwert hat die Dualzahl 1011 0110?",
+      "answer": 182,
+      "tolerance": 0,
+      "explanation": "128 + 0 + 32 + 16 + 0 + 4 + 2 + 0 = 182.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-r04",
+      "topic": "sps",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Welchen Dezimalwert hat die Hexadezimalzahl 3F?",
+      "answer": 63,
+      "tolerance": 0,
+      "explanation": "3 · 16 + 15 · 1 = 48 + 15 = 63.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-r05",
+      "topic": "sps",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Eine Anlage produziert alle 2,5 s ein Teil. Wie viele Teile sind das in einer Schicht von 8 Stunden ohne Unterbrechung?",
+      "answer": 11520,
+      "unit": "Teile",
+      "tolerance": 0,
+      "explanation": "8 h = 28 800 s.\n28 800 s / 2,5 s = 11 520 Teile.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sps-r06",
+      "topic": "sps",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Frequenzumrichter erhält einen Drehzahlsollwert über 0 bis 10 V für 0 bis 3000 1/min. Welche Spannung muss die SPS für 1800 1/min ausgeben?",
+      "answer": 6,
+      "unit": "V",
+      "explanation": "U = 1800 / 3000 · 10 V = 0,6 · 10 V = 6 V.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-r01",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Inkrementalgeber hat 1000 Impulse pro Umdrehung und wird vierfach ausgewertet. Welche Winkelauflösung in Grad ergibt sich?",
+      "answer": 0.09,
+      "unit": "°",
+      "tolerance": 0.001,
+      "explanation": "Vierfachauswertung: 4 · 1000 = 4000 Zählschritte pro Umdrehung.\n360° / 4000 = 0,09°.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-r02",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Drehgeber mit 500 Impulsen pro Umdrehung sitzt auf einer Messrolle mit 200 mm Umfang. Die Steuerung zählt 1250 Impulse. Welcher Weg wurde zurückgelegt?",
+      "answer": 500,
+      "unit": "mm",
+      "explanation": "1250 Impulse / 500 Impulse pro Umdrehung = 2,5 Umdrehungen.\n2,5 · 200 mm = 500 mm.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-r03",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Pt100 hat bei 0 °C 100 Ω, der Temperaturbeiwert beträgt 0,00385 1/K. Welchen Widerstand hat er bei 50 °C (lineare Näherung)?",
+      "answer": 119.25,
+      "unit": "Ω",
+      "tolerance": 0.2,
+      "explanation": "R = R0 · (1 + α · Δt) = 100 Ω · (1 + 0,00385 · 50) = 100 Ω · 1,1925 = 119,25 Ω.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-r04",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "An einem Pt100 (100 Ω bei 0 °C, α = 0,00385 1/K) werden 138,5 Ω gemessen. Welche Temperatur liegt an (lineare Näherung)?",
+      "answer": 100,
+      "unit": "°C",
+      "tolerance": 0.5,
+      "explanation": "ΔR = 138,5 Ω - 100 Ω = 38,5 Ω.\nΔR pro Kelvin = 100 Ω · 0,00385 = 0,385 Ω/K.\nt = 38,5 / 0,385 = 100 °C.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-r05",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein induktiver Sensor tastet ein Zahnrad mit 60 Zähnen ab, das mit 1500 1/min dreht. Mit welcher Frequenz schaltet der Sensor?",
+      "answer": 1500,
+      "unit": "Hz",
+      "explanation": "1500 1/min = 25 1/s.\nf = 25 1/s · 60 Zähne = 1500 Hz. Der Sensor muss also eine Schaltfrequenz von mindestens 1,5 kHz schaffen.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "sen-r06",
+      "topic": "sensorik",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Druckmessumformer mit Messbereich 0 bis 10 bar hat eine Genauigkeit von 1 % vom Messbereichsendwert. Wie groß ist die maximale Messabweichung in bar?",
+      "answer": 0.1,
+      "unit": "bar",
+      "tolerance": 0.005,
+      "explanation": "1 % von 10 bar = 0,1 bar. Dieser Fehler gilt über den ganzen Bereich, bei kleinen Messwerten ist der relative Fehler daher größer.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-r01",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Ventil wird von 20 % auf 40 % geöffnet, der Durchfluss steigt im Beharrungszustand von 100 l/min auf 180 l/min. Wie groß ist der Proportionalbeiwert Ks der Strecke in (l/min) pro %?",
+      "answer": 4,
+      "unit": "(l/min)/%",
+      "explanation": "Ks = Δx / Δy = (180 - 100) l/min / (40 - 20) % = 80 / 20 = 4 (l/min)/%.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-r02",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein P-Regler hat Kp = 2,5. Die Regeldifferenz steigt sprunghaft um 4 % des Messbereichs. Um wie viel Prozent ändert sich die Stellgröße?",
+      "answer": 10,
+      "unit": "%",
+      "explanation": "Δy = Kp · Δe = 2,5 · 4 % = 10 %.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-r03",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Ein Regler hat die Verstärkung Kp = 4. Wie groß ist sein Proportionalbereich Xp?",
+      "answer": 25,
+      "unit": "%",
+      "explanation": "Xp = 100 % / Kp = 100 % / 4 = 25 %.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "re-r04",
+      "topic": "regelung",
+      "part": "FA",
+      "type": "numeric",
+      "text": "Eine PT1-Strecke hat die Zeitkonstante T = 20 s. Nach wie vielen Sekunden sind nach einem Sprung etwa 95 % des Endwerts erreicht?",
+      "answer": 60,
+      "unit": "s",
+      "tolerance": 1,
+      "explanation": "95 % werden nach etwa 3 T erreicht: 3 · 20 s = 60 s. (63 % nach 1 T, 86 % nach 2 T.)",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-r01",
+      "topic": "orga",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Drei Monteure arbeiten je 6 Stunden an einem Auftrag. Der Stundenverrechnungssatz beträgt 58 € netto. Wie hoch sind die Lohnkosten für den Kunden (netto)?",
+      "answer": 1044,
+      "unit": "€",
+      "tolerance": 0.5,
+      "explanation": "Arbeitsstunden = 3 · 6 h = 18 h.\nKosten = 18 h · 58 €/h = 1044 €.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-r02",
+      "topic": "orga",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Für einen Auftrag wird Material für 800 € benötigt. Der Materialgemeinkostenzuschlag beträgt 10 %. Wie hoch sind die Materialkosten insgesamt?",
+      "answer": 880,
+      "unit": "€",
+      "tolerance": 0.5,
+      "explanation": "Materialgemeinkosten = 10 % von 800 € = 80 €.\nMaterialkosten = 800 € + 80 € = 880 €.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-r03",
+      "topic": "orga",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Angebot beträgt 1500 € netto. Wie hoch ist der Bruttopreis bei 19 % Umsatzsteuer?",
+      "answer": 1785,
+      "unit": "€",
+      "tolerance": 0.5,
+      "explanation": "Umsatzsteuer = 1500 € · 0,19 = 285 €.\nBrutto = 1500 € + 285 € = 1785 €.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-r04",
+      "topic": "orga",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Rechnung über 2380 € wird innerhalb der Skontofrist mit 2 % Skonto bezahlt. Welcher Betrag wird überwiesen?",
+      "answer": 2332.4,
+      "unit": "€",
+      "tolerance": 0.01,
+      "explanation": "Skonto = 2380 € · 0,02 = 47,60 €.\nZahlbetrag = 2380 € - 47,60 € = 2332,40 €.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-r05",
+      "topic": "orga",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Für einen Auftrag über 40 Teile beträgt die Rüstzeit 30 min und die Stückzeit 4,5 min. Wie groß ist die Auftragszeit in Minuten?",
+      "answer": 210,
+      "unit": "min",
+      "tolerance": 0.5,
+      "explanation": "Auftragszeit = Rüstzeit + Menge · Stückzeit = 30 min + 40 · 4,5 min = 30 min + 180 min = 210 min = 3,5 h.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-r06",
+      "topic": "orga",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Anlage hat eine Verfügbarkeit von 90 %, einen Leistungsgrad von 95 % und eine Qualitätsrate von 98 %. Wie groß ist die Gesamtanlageneffektivität (OEE)?",
+      "answer": 83.8,
+      "unit": "%",
+      "tolerance": 0.1,
+      "explanation": "OEE = Verfügbarkeit · Leistung · Qualität = 0,90 · 0,95 · 0,98 ≈ 0,838 = 83,8 %.",
+      "difficulty": 3,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-r07",
+      "topic": "orga",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Ein Projekt besteht aus vier Vorgängen: A (2 Tage) zuerst, danach B (3 Tage) und C (5 Tage) parallel, D (1 Tag) erst, wenn B und C fertig sind. Wie viele Tage dauert das Projekt mindestens?",
+      "answer": 8,
+      "unit": "Tage",
+      "tolerance": 0,
+      "explanation": "Der kritische Pfad läuft über den längeren Parallelzweig: A + C + D = 2 + 5 + 1 = 8 Tage. Vorgang B hat 2 Tage Puffer.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "or-r08",
+      "topic": "orga",
+      "part": "AP",
+      "type": "numeric",
+      "text": "Eine Maschine ist in 2000 Betriebsstunden viermal ausgefallen. Wie groß ist die mittlere Betriebsdauer zwischen zwei Ausfällen (MTBF)?",
+      "answer": 500,
+      "unit": "h",
+      "explanation": "MTBF = Betriebszeit / Anzahl Ausfälle = 2000 h / 4 = 500 h.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-r01",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "numeric",
+      "text": "Ein Arbeitnehmer verdient 2400 € brutto im Monat bei 160 Arbeitsstunden. Wie hoch ist sein Bruttostundenlohn?",
+      "answer": 15,
+      "unit": "€",
+      "tolerance": 0.01,
+      "explanation": "Stundenlohn = 2400 € / 160 h = 15 €/h.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-r02",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "numeric",
+      "text": "Ein Arbeitnehmer leistet 10 Überstunden. Der Stundenlohn beträgt 16 €, der Überstundenzuschlag 25 %. Wie viel erhält er dafür brutto?",
+      "answer": 200,
+      "unit": "€",
+      "tolerance": 0.01,
+      "explanation": "Stundenlohn mit Zuschlag = 16 € · 1,25 = 20 €.\n10 h · 20 € = 200 €.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-r03",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "numeric",
+      "text": "Ein Bruttolohn von 2800 € wird um 3,5 % erhöht. Wie hoch ist der neue Bruttolohn?",
+      "answer": 2898,
+      "unit": "€",
+      "tolerance": 0.01,
+      "explanation": "Erhöhung = 2800 € · 0,035 = 98 €.\nNeuer Lohn = 2800 € + 98 € = 2898 €.",
+      "difficulty": 1,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-r04",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "numeric",
+      "text": "Der Beitragssatz zur gesetzlichen Rentenversicherung beträgt 18,6 % und wird je zur Hälfte von Arbeitgeber und Arbeitnehmer getragen. Wie hoch ist der Arbeitnehmeranteil bei 3000 € brutto? (Rechtsstand Dezember 2026.)",
+      "answer": 279,
+      "unit": "€",
+      "tolerance": 0.01,
+      "explanation": "Arbeitnehmeranteil = 3000 € · 18,6 % / 2 = 3000 € · 0,093 = 279 €.",
+      "difficulty": 2,
+      "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
+    },
+    {
+      "id": "wi-r05",
+      "topic": "wiso",
+      "part": "WISO",
+      "type": "numeric",
+      "text": "Ein volljähriger Arbeitnehmer arbeitet an einem Tag 9 Stunden und 30 Minuten. Wie viele Minuten Ruhepause stehen ihm nach dem Arbeitszeitgesetz mindestens zu? (Rechtsstand Dezember 2026.)",
+      "answer": 45,
+      "unit": "min",
+      "tolerance": 0,
+      "explanation": "Nach § 4 ArbZG: bei mehr als 6 bis 9 Stunden mindestens 30 Minuten, bei mehr als 9 Stunden mindestens 45 Minuten Pause.",
+      "difficulty": 2,
       "source": "Eigene Frage, Thema angelehnt an AP2-Prüfungen 2014-2016"
     }
   ]
