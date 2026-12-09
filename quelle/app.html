@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AP2 Mechatronik lernen</title>
+<meta name="claude:search" content="Lern-App für die Abschlussprüfung Teil 2 Mechatroniker/in mit Multiple-Choice-Fragen zu SPS, Sensorik, Pneumatik, Hydraulik, Elektrotechnik, Antrieben, Sicherheit und WiSo. Man lernt nach Themen mit Erklärungen, schreibt Prüfungssimulationen mit Zeitlimit und benotete Tests nach 100-Punkte-Schlüssel und sieht seinen Notenverlauf. Dunkles Werkstatt-Design mit Signalgelb, wie ein Prüfbogen auf dem Handy.">
+<meta name="theme-color" content="#1b1f23">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AP2 Lernen">
+<!--PWA_HEAD-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: ruhig, sachlich, ermutigend wie ein guter Ausbilder
+   IDEA: ein Prüfbogen und Werkstattschild aus der Ausbildungswerkstatt
+   PICTURE: die Frage selbst als große Karte, Noten als große Stempel-Ziffer
+   COLOUR and TYPE: Anthrazit, Weiß, Signalgelb RAL 1003; Barlow Condensed + Barlow
+   LAYOUT: App-Hülle mit Tab-Leiste unten, eine Spalte bis 680px */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f4f1,#14171a);--card:light-dark(#ffffff,#1f2428);--ink:light-dark(#16191c,#eef0f1);
+--mute:light-dark(#5b6268,#9aa3aa);--line:light-dark(#dcdcd6,#2f363c);--yel:#ffc400;--yelink:#1b1f23;
+--head:#1b1f23;--ok:light-dark(#11803c,#46c779);--okbg:light-dark(#e3f5e9,#163322);--bad:light-dark(#c4281c,#ff6b5e);--badbg:light-dark(#fbe6e3,#3a1c19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:24px}h3{font-size:19px}
+.top{background:var(--head);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left));position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-30px;top:0;bottom:0;width:120px;background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,transparent 14px 28px);opacity:.9}
+.top .in{max-width:680px;margin:0 auto;position:relative;z-index:1;padding-right:90px}
+.top small{color:#c9cfd4;display:block;font-size:14px;margin-top:4px}
+.back{background:none;border:0;color:var(--yel);padding:8px 0;min-height:44px;font-weight:600;cursor:pointer}
+main{max-width:680px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-left)) calc(96px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:12px}
+.grow{flex:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:var(--yel);color:var(--yelink);font-weight:600;cursor:pointer;width:100%;font-size:17px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.dark{background:var(--head);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.opt:focus-visible,.tab:focus-visible,.chip:focus-visible,.topic:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.topic{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;min-height:44px}
+.topic .t{font-weight:600;font-size:17px}
+.topic .d{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--yel);border-radius:4px}
+.meta{color:var(--mute);font-size:14px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.qtext{font-size:19px;line-height:1.4;font-weight:500;white-space:pre-line;margin:6px 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;cursor:pointer;min-height:48px;font-size:16px}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt.multi .k{border-radius:6px}
+.opt.sel{border-color:var(--ink)}.opt.sel .k{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt:disabled{cursor:default;color:inherit}
+.expl{border-left:4px solid var(--yel);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;margin:6px 0 14px}
+.verdict{font-weight:700;font-size:18px;margin-bottom:4px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--line);color:var(--ink)}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--head);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+.tab{flex:1;max-width:226px;background:none;border:0;color:#aeb6bc;padding:9px 4px 8px;min-height:56px;font-size:13px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab svg{width:24px;height:24px}
+.tab[aria-current=true]{color:var(--yel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label.lb{display:block;font-weight:600;margin-top:12px}
+.timer{position:sticky;top:0;z-index:4;background:var(--head);color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px}
+.timer .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.timer .clock{font-family:"Barlow Condensed",sans-serif;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer .clock.low{color:var(--yel)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:10px}
+.grid button{min-height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.grid button.done{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid button.cur{outline:3px solid var(--yel);outline-offset:1px}
+.grid button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid button.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.stamp{display:flex;gap:18px;align-items:center}
+.stamp .g{flex:none;width:112px;height:112px;border-radius:50%;border:6px solid var(--yel);display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-size:72px;font-weight:700;line-height:1}
+.stamp .g.fail{border-color:var(--bad);color:var(--bad)}
+.big{font-family:"Barlow Condensed",sans-serif;font-size:clamp(40px,12vw,52px);font-weight:700;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stats .card{margin:0;padding:12px}
+.hist{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:14px}
+.hist .bar{height:14px}
+.hist .bar{position:relative}.hist .bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:2px dashed var(--mute)}
+.hist .bar i.f{background:var(--bad)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right}
+.note{font-size:14px;color:var(--mute)}
+.hint{background:var(--yel);color:var(--yelink);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.hint b{display:block}
+.hint button{background:none;border:0;text-decoration:underline;padding:6px 0 0;cursor:pointer;color:inherit;min-height:44px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:20;padding:20px}
+.dlg .card{max-width:420px;width:100%}
+textarea{width:100%;min-height:110px;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.fade{animation:fd .18s ease-out}@keyframes fd{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div id="app"><main><p>App wird geladen …</p></main></div>
+<script id="catalog" type="application/json">/*__CATALOG__*/</script>
+<script>
+{
+const PARTS={AP:"Arbeitsplanung",FA:"Funktionsanalyse",WISO:"Wirtschafts- und Sozialkunde"};
+const GRADES=[[92,1,"sehr gut"],[81,2,"gut"],[67,3,"befriedigend"],[50,4,"ausreichend"],[30,5,"mangelhaft"],[0,6,"ungenügend"]];
+const KEY="ap2.progress.v1",EXKEY="ap2.exam.v1",HINTKEY="ap2.hint.v1";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const points=(c,t)=>t>0?Math.floor(c/t*100+1e-9):0;
+const gradeOf=p=>GRADES.find(g=>p>=g[0]);
+const fmtDate=ts=>new Date(ts).toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"2-digit"});
+const fmtTime=s=>{s=Math.max(0,s|0);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const store={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},
+ del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- Fragenkatalog laden und prüfen ---------- */
+let CAT={topics:[],questions:[]};const warnings=[];
+try{CAT=JSON.parse(document.getElementById("catalog").textContent)}catch(e){warnings.push("Fragenkatalog konnte nicht gelesen werden.")}
+const topicIds=new Set((CAT.topics||[]).map(t=>t.id));const seen=new Set();
+const QS=(CAT.questions||[]).filter(q=>{
+ const ok=q&&q.id&&!seen.has(q.id)&&topicIds.has(q.topic)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&Array.isArray(q.correct)&&q.correct.length>0&&q.correct.every(i=>i>=0&&i<q.options.length)&&new Set(q.correct).size===q.correct.length&&(q.type!=="single"||q.correct.length===1)&&String(q.text||"").trim();
+ if(!ok)warnings.push("Frage "+(q&&q.id)+" übersprungen");else seen.add(q.id);return ok});
+const BYID=Object.fromEntries(QS.map(q=>[q.id,q]));
+const TOPICS=(CAT.topics||[]).filter(t=>QS.some(q=>q.topic===t.id));
+const qOfTopic=id=>QS.filter(q=>q.topic===id);
+const qOfPart=p=>p?QS.filter(q=>q.part===p):QS;
+const isRight=(q,sel)=>sel.length===q.correct.length&&q.correct.every(i=>sel.includes(i));
+
+/* ---------- Lernstand ---------- */
+let P=store.get(KEY);if(!P||typeof P!=="object")P={stats:{},exams:[]};P.stats=P.stats||{};P.exams=P.exams||[];
+let storageOk=store.set(KEY,P);
+const save=()=>{storageOk=store.set(KEY,P)};
+const st=id=>P.stats[id]||{a:0,c:0,box:0,last:0,ok:null};
+const mastered=id=>st(id).box>=2;
+function record(id,ok,ts){const s={...st(id)};s.a++;s.last=ts||Date.now();s.ok=ok;if(ok){s.c++;s.box=Math.min(s.box+1,4)}else s.box=0;P.stats[id]=s}
+const rank=s=>s.ok===false?0:s.a===0?1:2+s.box;
+const learnOrder=list=>shuffle(list).sort((a,b)=>rank(st(a.id))-rank(st(b.id)));
+const mastery=list=>list.length?list.filter(q=>mastered(q.id)).length/list.length:0;
+
+/* ---------- Zustand und Navigation ---------- */
+let S={tab:"lernen",view:"home"};let tick=null;
+const app=document.getElementById("app");
+const ICONS={lernen:'<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5zM13 4h5.5c.8 0 1.5.7 1.5 1.5v12c0 .8-.7 1.5-1.5 1.5H13z" fill="none" stroke="currentColor" stroke-width="2"/>',
+ pruefung:'<circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l2.5 2.5M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ fortschritt:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+const TABN={lernen:"Lernen",pruefung:"Prüfung",fortschritt:"Fortschritt"};
+function tabs(){return '<nav class="tabs" aria-label="Bereiche">'+Object.keys(TABN).map(k=>`<button class="tab" data-tab="${k}" aria-current="${S.tab===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${TABN[k]}</button>`).join("")+'</nav>'}
+function head(title,sub,back){return `<header class="top"><div class="in">${back?`<button class="back" data-act="${back}">‹ Zurück</button>`:""}<h1>${esc(title)}</h1>${sub?`<small>${sub}</small>`:""}</div></header>`}
+function go(o){Object.assign(S,o);render();window.scrollTo(0,0)}
+function render(){clearInterval(tick);tick=null;
+ const v=S.view;let h="";
+ if(S.exam&&!S.exam.done&&v!=="exam"&&!S.exam.paused){S.view="exam";return render()}
+ if(v==="quiz")h=vQuiz();else if(v==="exam")h=vExam();else if(v==="result")h=vResult();
+ else if(S.tab==="lernen")h=vLearn();else if(S.tab==="pruefung")h=vSetup();else h=vStats();
+ app.innerHTML=h+(S.dlg||"");if(v==="exam")startTick()}
+
+/* ---------- Lernen ---------- */
+function installHint(){
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches,framed=window.top!==window;
+ if(!ios||standalone||framed||store.get(HINTKEY))return "";
+ return `<div class="hint"><b>Als App auf den Home-Bildschirm</b>In Safari unten auf Teilen tippen, dann „Zum Home-Bildschirm“. Danach läuft die App auch ohne Internet.<br><button data-act="hidehint">Ausblenden</button></div>`}
+function vLearn(){
+ const m=mastery(QS),wrong=QS.filter(q=>st(q.id).ok===false).length;
+ return head("Lernen",`${QS.length} Fragen · ${Math.round(m*100)} % gelernt`)+`<main class="fade">${installHint()}
+ ${storageOk?"":`<div class="card bad">Dein Browser erlaubt hier kein Speichern. Der Fortschritt geht beim Schließen verloren.</div>`}
+ <div class="card"><div class="row"><div class="grow"><h3>Alle Themen gemischt</h3><div class="meta">${wrong?`${wrong} zuletzt falsch beantwortete Fragen kommen zuerst`:"Falsch beantwortete Fragen kommen immer zuerst"}</div></div></div>
+ <div style="margin-top:12px" class="pair"><button class="btn" data-act="learn" data-t="">Mischen</button><button class="btn alt" data-act="learnwrong" ${wrong?"":"disabled"}>Nur Fehler (${wrong})</button></div></div>
+ <h2 style="margin:20px 0 10px">Themen</h2>
+ ${TOPICS.map(t=>{const l=qOfTopic(t.id),mm=mastery(l);return `<button class="topic" data-act="learn" data-t="${esc(t.id)}"><div class="row"><span class="t grow">${esc(t.title)}</span><span class="meta num">${l.filter(q=>mastered(q.id)).length}/${l.length}</span></div><div class="d">${esc(t.description||"")}</div><div class="bar"><i style="width:${mm*100}%"></i></div></button>`}).join("")}
+ <p class="note">„Gelernt“ heißt: zweimal hintereinander richtig.</p></main>`+tabs()}
+function startLearn(topic,onlyWrong){
+ let list=topic?qOfTopic(topic):QS;if(onlyWrong)list=list.filter(q=>st(q.id).ok===false);
+ const t=TOPICS.find(x=>x.id===topic);
+ go({view:"quiz",quiz:{title:t?t.title:onlyWrong?"Fehler wiederholen":"Alle Themen",list:learnOrder(list).map(q=>q.id),i:0,sel:[],checked:false,right:0,done:0}})}
+function optsHTML(q,sel,reveal,mode){
+ const multi=q.type==="multiple";
+ return q.options.map((o,i)=>{let c="opt"+(multi?" multi":"");const on=sel.includes(i);
+  if(reveal){if(q.correct.includes(i))c+=" right";else if(on)c+=" wrong"}else if(on)c+=" sel";
+  return `<button class="${c}" data-act="${mode}" data-i="${i}" ${reveal?"disabled":""} aria-pressed="${on}"><span class="k">${"ABCDEF"[i]}</span><span>${esc(o)}</span></button>`}).join("")}
+function vQuiz(){
+ const z=S.quiz;
+ if(z.i>=z.list.length){const r=z.done?Math.round(z.right/z.done*100):0;
+  return head(z.title,"Runde beendet","endquiz")+`<main class="fade"><div class="card"><div class="big num">${z.right} / ${z.done}</div><p>richtig beantwortet (${r} %).</p>
+  <button class="btn" data-act="again">Noch eine Runde</button><div style="height:10px"></div><button class="btn alt" data-act="endquiz">Zur Themenliste</button></div></main>`+tabs()}
+ const q=BYID[z.list[z.i]],tp=TOPICS.find(t=>t.id===q.topic),ok=z.checked&&isRight(q,z.sel);
+ return head(z.title,`Frage ${z.i+1} von ${z.list.length} · ${z.right} richtig`,"endquiz")+`<main class="fade">
+ <div class="row"><span class="tag">${esc(tp?tp.title:"")}</span>${q.type==="multiple"?'<span class="tag">Mehrere Antworten richtig</span>':""}</div>
+ <div class="qtext">${esc(q.text)}</div>${optsHTML(q,z.sel,z.checked,"qpick")}
+ ${z.checked?`<div class="expl"><div class="verdict ${ok?"ok":"bad"}">${ok?"Richtig":"Leider falsch"}</div>${esc(q.explanation)}</div><button class="btn" data-act="qnext">${z.i+1<z.list.length?"Weiter":"Auswertung"}</button>`
+ :`<button class="btn" data-act="qcheck" ${z.sel.length?"":"disabled"}>Antwort prüfen</button>`}</main>`+tabs()}
+
+/* ---------- Prüfung ---------- */
+let setup={part:"",count:20,min:30};
+function vSetup(){
+ const parts=[["","Alle Teile"],["AP","Arbeitsplanung"],["FA","Funktionsanalyse"],["WISO","WiSo"]];
+ const pool=qOfPart(setup.part).length;
+ const chips=(key,vals,lab)=>`<div class="chips" role="group">${vals.map(v=>`<button class="chip" data-act="set" data-k="${key}" data-v="${v}" aria-pressed="${String(setup[key])===String(v)}">${lab?lab(v):v}</button>`).join("")}</div>`;
+ const last=P.exams.slice(0,3);
+ return head("Prüfung","Lösungen erst nach der Abgabe, wie in der echten Prüfung")+`<main class="fade">
+ <div class="card"><h2>IHK-Test, benotet</h2><p class="meta" style="margin:4px 0 12px">30 Fragen in 45 Minuten. Note nach 100-Punkte-Schlüssel, bestanden ab 50 Punkten.</p>
+ ${parts.map(([p,n])=>{const c=qOfPart(p).length;return `<button class="topic" data-act="ihk" data-p="${p}" ${c?"":"disabled"}><div class="row"><span class="t grow">${n==="WiSo"?"Wirtschafts- und Sozialkunde":n==="Alle Teile"?"Alle Teile gemischt":n}</span><span class="meta num">${Math.min(30,c)} Fragen · 45 min</span></div></button>`}).join("")}</div>
+ <div class="card"><h2>Eigene Simulation</h2>
+ <label class="lb">Prüfungsteil</label>${chips("part",parts.map(p=>p[0]),v=>parts.find(p=>p[0]===v)[1])}
+ <label class="lb">Fragen</label>${chips("count",[10,20,30,40])}
+ <label class="lb">Zeit</label>${chips("min",[15,30,45,60,90],v=>v+" min")}
+ ${pool<setup.count?`<p class="meta">Für diese Auswahl gibt es nur ${pool} Fragen.</p>`:""}
+ <div style="height:12px"></div><button class="btn" data-act="sim" ${pool?"":"disabled"}>Simulation starten</button></div>
+ ${last.length?`<h2 style="margin:20px 0 10px">Letzte Tests</h2>`+last.map(rowExam).join(""):""}</main>`+tabs()}
+function rowExam(e){const p=points(e.correct,e.total),g=gradeOf(p);return `<div class="card row"><div class="grow"><b>${esc(e.part?PARTS[e.part]:"Alle Teile")}</b><div class="meta num">${fmtDate(e.date)} · ${e.correct}/${e.total} richtig · ${p} Punkte</div></div><span class="big ${g[1]>4?"bad":""}" style="font-size:36px">${g[1]}</span></div>`}
+function startExam(part,count,min,ihk){
+ const ids=shuffle(qOfPart(part)).slice(0,count).map(q=>q.id);if(!ids.length)return;
+ const now=Date.now();S.exam={ids,part:part||null,ihk,min,start:now,end:now+min*60000,ans:{},i:0,done:false};
+ store.set(EXKEY,S.exam);go({view:"exam"})}
+function vExam(){
+ const x=S.exam,q=BYID[x.ids[x.i]],sel=x.ans[q.id]||[],answered=x.ids.filter(id=>(x.ans[id]||[]).length).length,left=Math.round((x.end-Date.now())/1000);
+ return `<div class="timer"><div class="in"><span class="clock num ${left<300?"low":""}" id="clock">${fmtTime(left)}</span><span class="grow" style="font-size:14px;color:#c9cfd4">${x.ihk?"IHK-Test":"Simulation"} · ${answered}/${x.ids.length} beantwortet</span><button class="btn" style="width:auto;min-height:40px;padding:6px 14px" data-act="askend">Abgeben</button></div></div>
+ <main class="fade"><div class="row"><span class="tag">Frage ${x.i+1} von ${x.ids.length}</span>${q.type==="multiple"?'<span class="tag">Mehrere Antworten richtig</span>':""}</div>
+ <div class="qtext">${esc(q.text)}</div>${optsHTML(q,sel,false,"xpick")}
+ <div class="pair"><button class="btn alt" data-act="xprev" ${x.i?"":"disabled"}>‹ Zurück</button><button class="btn ${x.i+1<x.ids.length?"":"dark"}" data-act="${x.i+1<x.ids.length?"xnext":"askend"}">${x.i+1<x.ids.length?"Weiter ›":"Abgeben"}</button></div>
+ <details style="margin-top:14px"><summary>Fragenübersicht</summary><div class="grid">${x.ids.map((id,i)=>`<button class="${(x.ans[id]||[]).length?"done":""} ${i===x.i?"cur":""}" data-act="xgo" data-i="${i}" aria-label="Frage ${i+1}">${i+1}</button>`).join("")}</div></details>
+ <p class="note">Die Zeit läuft weiter, auch wenn du die App schließt. Bei 0:00 wird automatisch abgegeben.</p></main>`}
+function startTick(){tick=setInterval(()=>{const x=S.exam;if(!x)return;const left=Math.round((x.end-Date.now())/1000);const c=document.getElementById("clock");if(c){c.textContent=fmtTime(left);c.classList.toggle("low",left<300)}if(left<=0)finishExam()},1000)}
+function finishExam(){
+ const x=S.exam;if(!x||x.done)return;const fin=Math.min(Date.now(),x.end);x.done=true;
+ let correct=0;for(const id of x.ids){const ok=isRight(BYID[id],x.ans[id]||[]);if(ok)correct++;record(id,ok,fin)}
+ x.res={id:String(x.start),date:x.start,part:x.part,ihk:x.ihk,total:x.ids.length,correct,dur:Math.round((fin-x.start)/1000),limit:x.min*60};
+ P.exams.unshift(x.res);save();store.del(EXKEY);go({view:"result",dlg:""})}
+function vResult(){
+ const x=S.exam,r=x.res,p=points(r.correct,r.total),g=gradeOf(p),pass=g[1]<=4;
+ return head(r.ihk?"Ergebnis IHK-Test":"Ergebnis Simulation",`${esc(r.part?PARTS[r.part]:"Alle Teile gemischt")} · ${fmtDate(r.date)}`)+`<main class="fade">
+ <div class="card stamp"><div class="g ${pass?"":"fail"}">${g[1]}</div><div><div class="big num">${p} Punkte</div><div class="verdict ${pass?"ok":"bad"}">${g[2]} · ${pass?"bestanden":"nicht bestanden"}</div><div class="meta">${r.correct} von ${r.total} richtig · Zeit <span class="num">${fmtTime(r.dur)}</span> von <span class="num">${r.limit/60} min</span></div></div></div>
+ <button class="btn" data-act="closeexam">Fertig</button>
+ <h2 style="margin:22px 0 10px">Durchsicht</h2>
+ ${x.ids.map((id,i)=>{const q=BYID[id],sel=x.ans[id]||[],ok=isRight(q,sel);return `<details class="card"><summary><span class="${ok?"ok":"bad"}" style="margin-right:8px">${ok?"✓":"✗"}</span> Frage ${i+1}${sel.length?"":" · nicht beantwortet"}</summary><div class="qtext">${esc(q.text)}</div>${optsHTML(q,sel,true,"none")}<div class="expl">${esc(q.explanation)}</div></details>`}).join("")}</main>`}
+
+/* ---------- Fortschritt ---------- */
+function vStats(){
+ const m=mastery(QS),ans=QS.filter(q=>st(q.id).a>0).length,ex=P.exams,last5=ex.slice(0,5),avg=last5.length?Math.floor(last5.reduce((s,e)=>s+points(e.correct,e.total),0)/last5.length):null;
+ const hist=ex.slice(0,12).reverse();
+ return head("Fortschritt","Alles bleibt auf diesem Gerät")+`<main class="fade">
+ <div class="stats"><div class="card"><div class="big num">${Math.round(m*100)}%</div><div class="meta">gelernt</div></div><div class="card"><div class="big num">${ans}</div><div class="meta">von ${QS.length} bearbeitet</div></div><div class="card"><div class="big num">${avg===null?"–":gradeOf(avg)[1]}</div><div class="meta">${avg===null?"noch kein Test":"Schnitt, "+avg+" P."}</div></div></div>
+ <div class="card" style="margin-top:12px"><h2>Notenverlauf</h2>${hist.length?`<p class="meta" style="margin:4px 0 12px">${hist.length>1?"Letzte "+hist.length+" Tests, älteste oben.":"Dein erster Test."} Die Linie markiert 50 Punkte (bestanden).</p><div class="hist">${hist.map(e=>{const p=points(e.correct,e.total),g=gradeOf(p);return `<span class="meta num">${fmtDate(e.date)}</span><div class="bar"><i class="${g[1]>4?"f":""}" style="width:${p}%"></i></div><b class="num">${p} P. · ${g[1]}</b>`}).join("")}</div>`:`<p class="meta">Noch kein Test geschrieben. Unter „Prüfung“ startest du einen IHK-Test.</p>`}</div>
+ <div class="card"><h2>Themen</h2><div style="margin-top:10px">${TOPICS.map(t=>{const l=qOfTopic(t.id),mm=mastery(l);return `<div style="margin-bottom:10px"><div class="row"><span class="grow">${esc(t.title)}</span><span class="meta num">${Math.round(mm*100)} %</span></div><div class="bar"><i style="width:${mm*100}%"></i></div></div>`}).join("")}</div></div>
+ <div class="card"><h2>IHK-Notenschlüssel</h2><table style="margin-top:8px"><tr><th>Note</th><th></th><th class="r">Punkte</th></tr>${GRADES.map((g,i)=>`<tr><td><b>${g[1]}</b></td><td>${g[2]}</td><td class="r num">${g[0]} – ${i?GRADES[i-1][0]-1:100}</td></tr>`).join("")}</table><p class="note">Punkte = Anteil richtiger Antworten, abgerundet. Alle Fragen zählen gleich. Die echte Prüfung gewichtet Aufgaben anders.</p></div>
+ <div class="card"><h2>Sichern und übertragen</h2><p class="meta">Kopiere den Code und füge ihn auf einem anderen Gerät oder nach dem Neuinstallieren wieder ein.</p><div class="pair" style="margin-top:10px"><button class="btn alt" data-act="export">Code kopieren</button><button class="btn alt" data-act="import">Code einfügen</button></div></div>
+ <button class="btn alt" data-act="askreset" style="color:var(--bad)">Fortschritt zurücksetzen</button>
+ <p class="note" style="margin-top:16px">Keine offizielle App der IHK oder PAL. Alle Fragen sind selbst formuliert. Fragenkatalog: ${QS.length} Fragen in ${TOPICS.length} Themen.${warnings.length?" "+warnings.length+" Fragen übersprungen.":""}</p></main>`+tabs()}
+function dialog(title,body,buttons){S.dlg=`<div class="dlg" role="dialog" aria-modal="true"><div class="card"><h3>${title}</h3><div style="margin:8px 0 14px">${body}</div><div class="pair">${buttons}</div></div></div>`;render()}
+
+/* ---------- Ereignisse ---------- */
+app.addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-act],[data-tab]");if(!b||b.disabled)return;
+ if(b.dataset.tab){if(S.view==="quiz")S.quiz=null;return go({tab:b.dataset.tab,view:"home"})}
+ const a=b.dataset.act,d=b.dataset;
+ switch(a){
+ case"learn":return startLearn(d.t,false);
+ case"learnwrong":return startLearn("",true);
+ case"hidehint":store.set(HINTKEY,1);return render();
+ case"qpick":{const z=S.quiz,q=BYID[z.list[z.i]],i=+d.i;if(z.checked)return;z.sel=q.type==="multiple"?(z.sel.includes(i)?z.sel.filter(x=>x!==i):[...z.sel,i]):[i];return render()}
+ case"qcheck":{const z=S.quiz,q=BYID[z.list[z.i]],ok=isRight(q,z.sel);z.checked=true;z.done++;if(ok)z.right++;record(q.id,ok);save();return render()}
+ case"qnext":{const z=S.quiz;z.i++;z.sel=[];z.checked=false;return go({})}
+ case"again":{const t=TOPICS.find(x=>x.title===S.quiz.title);return startLearn(t?t.id:"",S.quiz.title==="Fehler wiederholen")}
+ case"endquiz":return go({view:"home",quiz:null});
+ case"set":setup[d.k]=d.k==="part"?d.v:+d.v;return render();
+ case"ihk":return startExam(d.p,30,45,true);
+ case"sim":return startExam(setup.part,setup.count,setup.min,false);
+ case"xpick":{const x=S.exam,q=BYID[x.ids[x.i]],i=+d.i,cur=x.ans[q.id]||[];x.ans[q.id]=q.type==="multiple"?(cur.includes(i)?cur.filter(v=>v!==i):[...cur,i]):[i];store.set(EXKEY,x);return render()}
+ case"xprev":S.exam.i--;return go({});
+ case"xnext":S.exam.i++;return go({});
+ case"xgo":S.exam.i=+d.i;return go({});
+ case"askend":{const x=S.exam,open=x.ids.filter(id=>!(x.ans[id]||[]).length).length;return dialog("Prüfung abgeben?",open?`${open} Fragen sind noch unbeantwortet und zählen als falsch.`:"Alle Fragen sind beantwortet.",`<button class="btn alt" data-act="closedlg">Weiter bearbeiten</button><button class="btn" data-act="finish">Abgeben</button>`)}
+ case"finish":S.dlg="";return finishExam();
+ case"closeexam":S.exam=null;return go({view:"home",tab:"pruefung"});
+ case"closedlg":S.dlg="";return render();
+ case"askreset":return dialog("Fortschritt löschen?","Lernstand und Notenverlauf werden auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",`<button class="btn alt" data-act="closedlg">Abbrechen</button><button class="btn" style="background:var(--bad);color:#fff" data-act="reset">Löschen</button>`);
+ case"reset":P={stats:{},exams:[]};save();S.dlg="";return render();
+ case"export":{const code=btoa(unescape(encodeURIComponent(JSON.stringify(P))));const done=ok=>dialog("Sicherungscode",(ok?"Der Code ist kopiert. ":"Kopieren ging nicht, markiere den Text und kopiere ihn selbst. ")+`<textarea readonly id="codebox">${esc(code)}</textarea>`,`<span></span><button class="btn" data-act="closedlg">Fertig</button>`);
+  try{navigator.clipboard.writeText(code).then(()=>done(true),()=>done(false))}catch(e){done(false)}return}
+ case"import":return dialog("Code einfügen","Füge den Sicherungscode ein. Der aktuelle Fortschritt wird ersetzt.<textarea id=\"codein\"></textarea><p class=\"bad\" id=\"imperr\"></p>",`<button class="btn alt" data-act="closedlg">Abbrechen</button><button class="btn" data-act="doimport">Übernehmen</button>`);
+ case"doimport":{try{const v=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("codein").value.trim()))));if(!v||typeof v.stats!=="object"||!Array.isArray(v.exams))throw 0;P=v;save();S.dlg="";render()}catch(e){document.getElementById("imperr").textContent="Der Code ist ungültig."}return}
+ }});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.view==="exam"){if(Date.now()>=S.exam.end)finishExam();else render()}});
+
+/* laufende Prüfung nach Neustart fortsetzen */
+const running=store.get(EXKEY);
+if(running&&!running.done&&running.ids&&running.ids.every(id=>BYID[id])){S.exam=running;S.view="exam";if(Date.now()>=running.end){S.exam.end=running.end;finishExam()}else render()}else render();
+
+/* Offline-Betrieb, nur wenn die App von einer eigenen Adresse kommt */
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&window.top===window&&document.querySelector('link[rel=manifest]')){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+}
+</script>
+</body>
+</html>
