@@ -102,6 +102,18 @@ td.r,th.r{text-align:right}
 .dlg .card{max-width:420px;width:100%}
 textarea{width:100%;min-height:110px;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.numin{display:flex;align-items:center;gap:10px;margin:6px 0}
+.numin input{flex:1;font-size:20px;min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-variant-numeric:tabular-nums}
+.numin span{font-weight:600;font-size:18px}
+#ans:focus{outline:3px solid var(--yel);outline-offset:1px}
+textarea#ans{font-size:16px;margin:6px 0 12px;background:var(--card)}
+.kps{margin:4px 0 12px}.kps b{display:block;margin-bottom:8px}
+.mine{white-space:pre-line;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:6px 0 10px}
+.timer .clk{display:flex;flex-direction:column;line-height:1}.timer .clk small{font-size:12px;color:#c9cfd4}
+.timer .rest{font-size:13px;color:#c9cfd4}.timer .rest.low{color:var(--yel);font-weight:600}
+.grid button.drop{text-decoration:line-through;opacity:.5}
+.dropnote{background:var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.qtext.dim{opacity:.6}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 @media(prefers-reduced-motion:no-preference){.fade{animation:fd .18s ease-out}@keyframes fd{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -128,14 +140,28 @@ const store={get(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):n
 let CAT={topics:[],questions:[]};const warnings=[];
 try{CAT=JSON.parse(document.getElementById("catalog").textContent)}catch(e){warnings.push("Fragenkatalog konnte nicht gelesen werden.")}
 const topicIds=new Set((CAT.topics||[]).map(t=>t.id));const seen=new Set();
+const isChoice=q=>q.type==="single"||q.type==="multiple";
 const QS=(CAT.questions||[]).filter(q=>{
- const ok=q&&q.id&&!seen.has(q.id)&&topicIds.has(q.topic)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&Array.isArray(q.correct)&&q.correct.length>0&&q.correct.every(i=>i>=0&&i<q.options.length)&&new Set(q.correct).size===q.correct.length&&(q.type!=="single"||q.correct.length===1)&&String(q.text||"").trim();
+ const base=q&&q.id&&!seen.has(q.id)&&topicIds.has(q.topic)&&String(q.text||"").trim()&&String(q.explanation||"").trim();
+ const ok=base&&(q.type==="numeric"?Number.isFinite(q.answer)&&(q.tolerance==null||Number.isFinite(q.tolerance)&&q.tolerance>=0)
+  :q.type==="free"?Array.isArray(q.keypoints)&&q.keypoints.length>=1&&q.keypoints.length<=8&&q.keypoints.every(k=>String(k).trim())
+  :isChoice(q)&&Array.isArray(q.options)&&q.options.length>=2&&q.options.length<=6&&Array.isArray(q.correct)&&q.correct.length>0&&q.correct.every(i=>i>=0&&i<q.options.length)&&new Set(q.correct).size===q.correct.length&&(q.type!=="single"||q.correct.length===1));
  if(!ok)warnings.push("Frage "+(q&&q.id)+" übersprungen");else seen.add(q.id);return ok});
 const BYID=Object.fromEntries(QS.map(q=>[q.id,q]));
 const TOPICS=(CAT.topics||[]).filter(t=>QS.some(q=>q.topic===t.id));
 const qOfTopic=id=>QS.filter(q=>q.topic===id);
 const qOfPart=p=>p?QS.filter(q=>q.part===p):QS;
 const isRight=(q,sel)=>sel.length===q.correct.length&&q.correct.every(i=>sel.includes(i));
+const parseNum=t=>{t=String(t??"").trim().replace(/\s/g,"").replace(",",".");return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(t)?parseFloat(t):NaN};
+const tolOf=q=>q.tolerance!=null?q.tolerance:Math.max(Math.abs(q.answer)*0.01,1e-9);
+const numRight=(q,t)=>{const v=parseNum(t);return Number.isFinite(v)&&Math.abs(v-q.answer)<=tolOf(q)+1e-12};
+const fmtNum=v=>Number(v).toLocaleString("de-DE",{maximumFractionDigits:4});
+const answered=(q,a)=>isChoice(q)?Array.isArray(a)&&a.length>0:String(a??"").trim().length>0;
+/* Anteil 0..1, den eine Antwort wert ist; Freitext: abgehakte Stichpunkte / alle */
+const credit=(q,a,kp)=>isChoice(q)?(isRight(q,a||[])?1:0):q.type==="numeric"?(numRight(q,a)?1:0):(answered(q,a)?(kp||[]).length/q.keypoints.length:0);
+const TYPETAG={multiple:"Mehrere Antworten richtig",numeric:"Rechenaufgabe",free:"Freie Antwort"};
+const typeTag=q=>TYPETAG[q.type]?`<span class="tag">${TYPETAG[q.type]}</span>`:"";
+const fmtCredit=c=>Number.isInteger(c)?String(c):c.toLocaleString("de-DE",{maximumFractionDigits:1});
 
 /* ---------- Lernstand ---------- */
 let P=store.get(KEY);if(!P||typeof P!=="object")P={stats:{},exams:[]};P.stats=P.stats||{};P.exams=P.exams||[];
@@ -160,8 +186,9 @@ function head(title,sub,back){return `<header class="top"><div class="in">${back
 function go(o){Object.assign(S,o);render();window.scrollTo(0,0)}
 function render(){clearInterval(tick);tick=null;
  const v=S.view;let h="";
- if(S.exam&&!S.exam.done&&v!=="exam"&&!S.exam.paused){S.view="exam";return render()}
- if(v==="quiz")h=vQuiz();else if(v==="exam")h=vExam();else if(v==="result")h=vResult();
+ if(S.exam&&!S.exam.done&&v!=="exam"){S.view="exam";return render()}
+ if(S.exam&&S.exam.phase==="check"&&v!=="selfcheck"){S.view="selfcheck";return render()}
+ if(v==="quiz")h=vQuiz();else if(v==="exam")h=vExam();else if(v==="selfcheck")h=vSelfcheck();else if(v==="result")h=vResult();
  else if(S.tab==="lernen")h=vLearn();else if(S.tab==="pruefung")h=vSetup();else h=vStats();
  app.innerHTML=h+(S.dlg||"");if(v==="exam")startTick()}
 
@@ -182,77 +209,129 @@ function vLearn(){
 function startLearn(topic,onlyWrong){
  let list=topic?qOfTopic(topic):QS;if(onlyWrong)list=list.filter(q=>st(q.id).ok===false);
  const t=TOPICS.find(x=>x.id===topic);
- go({view:"quiz",quiz:{title:t?t.title:onlyWrong?"Fehler wiederholen":"Alle Themen",list:learnOrder(list).map(q=>q.id),i:0,sel:[],checked:false,right:0,done:0}})}
+ go({view:"quiz",quiz:{title:t?t.title:onlyWrong?"Fehler wiederholen":"Alle Themen",topic:topic||"",wrong:!!onlyWrong,list:learnOrder(list).map(q=>q.id),i:0,sel:[],txt:"",kp:[],checked:false,right:0,done:0}})}
 function optsHTML(q,sel,reveal,mode){
  const multi=q.type==="multiple";
  return q.options.map((o,i)=>{let c="opt"+(multi?" multi":"");const on=sel.includes(i);
   if(reveal){if(q.correct.includes(i))c+=" right";else if(on)c+=" wrong"}else if(on)c+=" sel";
   return `<button class="${c}" data-act="${mode}" data-i="${i}" ${reveal?"disabled":""} aria-pressed="${on}"><span class="k">${"ABCDEF"[i]}</span><span>${esc(o)}</span></button>`}).join("")}
+/* Eingabefeld für Rechen- und Freitextaufgaben */
+function inputHTML(q,val,locked,field){
+ if(q.type==="numeric")return `<label class="lb" for="ans">Dein Ergebnis</label><div class="numin"><input id="ans" data-field="${field}" inputmode="decimal" autocomplete="off" value="${esc(val)}" ${locked?"disabled":""} placeholder="z. B. 12,5"><span>${esc(q.unit||"")}</span></div>${locked?"":'<p class="note">Komma oder Punkt sind beide erlaubt. Gib das Ergebnis in der angezeigten Einheit an.</p>'}`;
+ return `<label class="lb" for="ans">Deine Antwort</label><textarea id="ans" data-field="${field}" rows="5" ${locked?"disabled":""} placeholder="Stichpunkte reichen">${esc(val)}</textarea>`}
+/* Stichpunkte der Musterlösung zum Abhaken */
+function kpHTML(q,kp,act,locked){
+ return `<div class="kps"><b>Was hast du getroffen?</b>${q.keypoints.map((k,i)=>{const on=kp.includes(i);return `<button class="opt multi kp ${on?"right":""}" data-act="${act}" data-i="${i}" aria-pressed="${on}" ${locked?"disabled":""}><span class="k">${on?"✓":""}</span><span>${esc(k)}</span></button>`}).join("")}</div>`}
+function numSolution(q,val){const ok=numRight(q,val);return `<div class="verdict ${ok?"ok":"bad"}">${ok?"Richtig":"Leider falsch"}</div><p style="margin:0 0 8px">Ergebnis: <b class="num">${fmtNum(q.answer)} ${esc(q.unit||"")}</b>${String(val).trim()?` · deine Eingabe: <span class="num">${esc(val)}</span>`:""}</p><b>Rechenweg</b><div style="white-space:pre-line">${esc(q.explanation)}</div>`}
+function canCheck(q,z){return q.type==="free"||(q.type==="numeric"?Number.isFinite(parseNum(z.txt)):z.sel.length>0)}
 function vQuiz(){
  const z=S.quiz;
  if(z.i>=z.list.length){const r=z.done?Math.round(z.right/z.done*100):0;
   return head(z.title,"Runde beendet","endquiz")+`<main class="fade"><div class="card"><div class="big num">${z.right} / ${z.done}</div><p>richtig beantwortet (${r} %).</p>
   <button class="btn" data-act="again">Noch eine Runde</button><div style="height:10px"></div><button class="btn alt" data-act="endquiz">Zur Themenliste</button></div></main>`+tabs()}
- const q=BYID[z.list[z.i]],tp=TOPICS.find(t=>t.id===q.topic),ok=z.checked&&isRight(q,z.sel);
+ const q=BYID[z.list[z.i]],tp=TOPICS.find(t=>t.id===q.topic);
+ let body="",after="";
+ if(isChoice(q)){body=optsHTML(q,z.sel,z.checked,"qpick");if(z.checked){const ok=isRight(q,z.sel);after=`<div class="expl"><div class="verdict ${ok?"ok":"bad"}">${ok?"Richtig":"Leider falsch"}</div>${esc(q.explanation)}</div>`}}
+ else{body=inputHTML(q,z.txt,z.checked,"quiz");
+  if(z.checked&&q.type==="numeric")after=`<div class="expl">${numSolution(q,z.txt)}</div>`;
+  if(z.checked&&q.type==="free")after=`<div class="expl"><b>Musterlösung</b><div style="white-space:pre-line">${esc(q.explanation)}</div></div>${kpHTML(q,z.kp,"qkp",false)}<p class="note">Zählt als gekonnt, wenn du mindestens die Hälfte der Punkte getroffen hast.</p>`}
+ const label=q.type==="free"?"Musterlösung zeigen":"Antwort prüfen";
  return head(z.title,`Frage ${z.i+1} von ${z.list.length} · ${z.right} richtig`,"endquiz")+`<main class="fade">
- <div class="row"><span class="tag">${esc(tp?tp.title:"")}</span>${q.type==="multiple"?'<span class="tag">Mehrere Antworten richtig</span>':""}</div>
- <div class="qtext">${esc(q.text)}</div>${optsHTML(q,z.sel,z.checked,"qpick")}
- ${z.checked?`<div class="expl"><div class="verdict ${ok?"ok":"bad"}">${ok?"Richtig":"Leider falsch"}</div>${esc(q.explanation)}</div><button class="btn" data-act="qnext">${z.i+1<z.list.length?"Weiter":"Auswertung"}</button>`
- :`<button class="btn" data-act="qcheck" ${z.sel.length?"":"disabled"}>Antwort prüfen</button>`}</main>`+tabs()}
+ <div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag">${esc(tp?tp.title:"")}</span>${typeTag(q)}</div>
+ <div class="qtext">${esc(q.text)}</div>${body}${after}
+ ${z.checked?`<button class="btn" data-act="qnext">${z.i+1<z.list.length?"Weiter":"Auswertung"}</button>`
+ :`<button class="btn" id="checkbtn" data-act="qcheck" ${canCheck(q,z)?"":"disabled"}>${label}</button>`}</main>`+tabs()}
 
 /* ---------- Prüfung ---------- */
-let setup={part:"",count:20,min:30};
+/* Aufbau wie die schriftliche AP2: Teil A gebunden (28, 3 abwählbar), Teil B ungebunden (8, alle Pflicht).
+   Annahme: Teil A und Teil B zählen je 50 %. */
+const NA=28,NB=8,DROP=3;
+let setup={part:"",min:90};
+const ptsOf=e=>e.pts!=null?e.pts:points(e.correct,e.total);
 function vSetup(){
  const parts=[["","Alle Teile"],["AP","Arbeitsplanung"],["FA","Funktionsanalyse"],["WISO","WiSo"]];
- const pool=qOfPart(setup.part).length;
  const chips=(key,vals,lab)=>`<div class="chips" role="group">${vals.map(v=>`<button class="chip" data-act="set" data-k="${key}" data-v="${v}" aria-pressed="${String(setup[key])===String(v)}">${lab?lab(v):v}</button>`).join("")}</div>`;
+ const pool=qOfPart(setup.part),nA=Math.min(NA,pool.filter(isChoice).length),nB=Math.min(NB,pool.filter(q=>!isChoice(q)).length);
  const last=P.exams.slice(0,3);
- return head("Prüfung","Lösungen erst nach der Abgabe, wie in der echten Prüfung")+`<main class="fade">
- <div class="card"><h2>IHK-Test, benotet</h2><p class="meta" style="margin:4px 0 12px">30 Fragen in 45 Minuten. Note nach 100-Punkte-Schlüssel, bestanden ab 50 Punkten.</p>
- ${parts.map(([p,n])=>{const c=qOfPart(p).length;return `<button class="topic" data-act="ihk" data-p="${p}" ${c?"":"disabled"}><div class="row"><span class="t grow">${n==="WiSo"?"Wirtschafts- und Sozialkunde":n==="Alle Teile"?"Alle Teile gemischt":n}</span><span class="meta num">${Math.min(30,c)} Fragen · 45 min</span></div></button>`}).join("")}</div>
- <div class="card"><h2>Eigene Simulation</h2>
+ return head("Prüfung","Aufbau wie die schriftliche AP2, Lösungen erst nach der Abgabe")+`<main class="fade">
+ <div class="card"><h2>IHK-Test, benotet</h2>
+ <table style="margin:10px 0 4px"><tr><td style="white-space:nowrap"><b>Teil A</b></td><td>${NA} gebundene Aufgaben (Multiple Choice), ${DROP} davon wählst du ab</td></tr><tr><td style="white-space:nowrap"><b>Teil B</b></td><td>${NB} ungebundene Aufgaben (Rechnen oder freie Antwort), alle Pflicht</td></tr></table>
  <label class="lb">Prüfungsteil</label>${chips("part",parts.map(p=>p[0]),v=>parts.find(p=>p[0]===v)[1])}
- <label class="lb">Fragen</label>${chips("count",[10,20,30,40])}
- <label class="lb">Zeit</label>${chips("min",[15,30,45,60,90],v=>v+" min")}
- ${pool<setup.count?`<p class="meta">Für diese Auswahl gibt es nur ${pool} Fragen.</p>`:""}
- <div style="height:12px"></div><button class="btn" data-act="sim" ${pool?"":"disabled"}>Simulation starten</button></div>
+ <label class="lb">Zeitlimit</label>${chips("min",[60,90,120],v=>v+" min")}
+ ${nA<NA||nB<NB?`<p class="meta">Für diese Auswahl gibt es im Katalog erst ${nA} gebundene und ${nB} ungebundene Aufgaben. Der Test wird entsprechend kürzer${nB?"":", Teil B entfällt und Teil A zählt 100 %"}.</p>`:""}
+ <div style="height:12px"></div><button class="btn" data-act="start" ${nA+nB?"":"disabled"}>Test starten</button>
+ <p class="note">Note nach 100-Punkte-Schlüssel, bestanden ab 50 Punkten. Teil A und Teil B zählen je zur Hälfte. Rechenaufgaben zählen ganz oder gar nicht, freie Antworten bewertest du nach der Abgabe selbst anteilig. Wählst du weniger als ${DROP} Aufgaben ab, werden die letzten Aufgaben von Teil A nicht gewertet.</p></div>
  ${last.length?`<h2 style="margin:20px 0 10px">Letzte Tests</h2>`+last.map(rowExam).join(""):""}</main>`+tabs()}
-function rowExam(e){const p=points(e.correct,e.total),g=gradeOf(p);return `<div class="card row"><div class="grow"><b>${esc(e.part?PARTS[e.part]:"Alle Teile")}</b><div class="meta num">${fmtDate(e.date)} · ${e.correct}/${e.total} richtig · ${p} Punkte</div></div><span class="big ${g[1]>4?"bad":""}" style="font-size:36px">${g[1]}</span></div>`}
-function startExam(part,count,min,ihk){
- const ids=shuffle(qOfPart(part)).slice(0,count).map(q=>q.id);if(!ids.length)return;
- const now=Date.now();S.exam={ids,part:part||null,ihk,min,start:now,end:now+min*60000,ans:{},i:0,done:false};
+function rowExam(e){const p=ptsOf(e),g=gradeOf(p);return `<div class="card row"><div class="grow"><b>${esc(e.part?PARTS[e.part]:"Alle Teile")}</b><div class="meta">${fmtDate(e.date)} · ${p} Punkte · <span class="num">${fmtTime(e.dur)}</span> min</div></div><span class="big ${g[1]>4?"bad":""}" style="font-size:36px">${g[1]}</span></div>`}
+function startExam(part,min){
+ const pool=shuffle(qOfPart(part)),A=pool.filter(isChoice).slice(0,NA).map(q=>q.id),B=pool.filter(q=>!isChoice(q)).slice(0,NB).map(q=>q.id);
+ if(!A.length&&!B.length)return;
+ const now=Date.now();S.exam={ids:[...A,...B],nA:A.length,drop:[],part:part||null,ihk:true,min,start:now,end:now+min*60000,ans:{},kp:{},i:0,done:false};
  store.set(EXKEY,S.exam);go({view:"exam"})}
+const maxDrop=x=>x.nA>DROP?DROP:0;
+const inA=(x,id)=>x.ids.indexOf(id)<x.nA;
+/* tatsächlich nicht gewertete Aufgaben: abgewählte, aufgefüllt mit den letzten von Teil A */
+function droppedOf(x){const d=(x.drop||[]).slice(0,maxDrop(x));for(let i=x.nA-1;d.length<maxDrop(x)&&i>=0;i--)if(!d.includes(x.ids[i]))d.push(x.ids[i]);return d}
+const answeredCount=x=>x.ids.filter(id=>answered(BYID[id],x.ans[id])).length;
+function clockHTML(x){const el=Math.round((Date.now()-x.start)/1000),left=Math.round((x.end-Date.now())/1000);return `<span class="clock num" id="clock">${fmtTime(el)}</span><span class="rest num ${left<300?"low":""}" id="rest">noch ${fmtTime(left)}</span>`}
 function vExam(){
- const x=S.exam,q=BYID[x.ids[x.i]],sel=x.ans[q.id]||[],answered=x.ids.filter(id=>(x.ans[id]||[]).length).length,left=Math.round((x.end-Date.now())/1000);
- return `<div class="timer"><div class="in"><span class="clock num ${left<300?"low":""}" id="clock">${fmtTime(left)}</span><span class="grow" style="font-size:14px;color:#c9cfd4">${x.ihk?"IHK-Test":"Simulation"} · ${answered}/${x.ids.length} beantwortet</span><button class="btn" style="width:auto;min-height:40px;padding:6px 14px" data-act="askend">Abgeben</button></div></div>
- <main class="fade"><div class="row"><span class="tag">Frage ${x.i+1} von ${x.ids.length}</span>${q.type==="multiple"?'<span class="tag">Mehrere Antworten richtig</span>':""}</div>
- <div class="qtext">${esc(q.text)}</div>${optsHTML(q,sel,false,"xpick")}
- <div class="pair"><button class="btn alt" data-act="xprev" ${x.i?"":"disabled"}>‹ Zurück</button><button class="btn ${x.i+1<x.ids.length?"":"dark"}" data-act="${x.i+1<x.ids.length?"xnext":"askend"}">${x.i+1<x.ids.length?"Weiter ›":"Abgeben"}</button></div>
- <details style="margin-top:14px"><summary>Fragenübersicht</summary><div class="grid">${x.ids.map((id,i)=>`<button class="${(x.ans[id]||[]).length?"done":""} ${i===x.i?"cur":""}" data-act="xgo" data-i="${i}" aria-label="Frage ${i+1}">${i+1}</button>`).join("")}</div></details>
- <p class="note">Die Zeit läuft weiter, auch wenn du die App schließt. Bei 0:00 wird automatisch abgegeben.</p></main>`}
-function startTick(){tick=setInterval(()=>{const x=S.exam;if(!x)return;const left=Math.round((x.end-Date.now())/1000);const c=document.getElementById("clock");if(c){c.textContent=fmtTime(left);c.classList.toggle("low",left<300)}if(left<=0)finishExam()},1000)}
+ const x=S.exam,q=BYID[x.ids[x.i]],a=x.ans[q.id],isA=x.i<x.nA,dropped=(x.drop||[]).includes(q.id),md=maxDrop(x);
+ const label=isA?`Teil A · Aufgabe ${x.i+1} von ${x.nA}`:`Teil B · Aufgabe ${x.i-x.nA+1} von ${x.ids.length-x.nA}`;
+ const cell=(id,i)=>`<button class="${answered(BYID[id],x.ans[id])?"done":""} ${i===x.i?"cur":""} ${(x.drop||[]).includes(id)?"drop":""}" data-act="xgo" data-i="${i}" aria-label="Aufgabe ${i+1}">${i<x.nA?i+1:i-x.nA+1}</button>`;
+ return `<div class="timer"><div class="in"><div class="clk"><small>Gebraucht</small>${clockHTML(x)}</div><span class="grow" style="font-size:14px;color:#c9cfd4"><span id="anscount">${answeredCount(x)}</span>/${x.ids.length} beantwortet${md?` · ${(x.drop||[]).length}/${md} abgewählt`:""}</span><button class="btn" style="width:auto;min-height:40px;padding:6px 14px" data-act="askend">Abgeben</button></div></div>
+ <main class="fade"><div class="row" style="flex-wrap:wrap;gap:6px"><span class="tag">${label}</span>${typeTag(q)}</div>
+ ${dropped?`<div class="dropnote">Abgewählt, wird nicht gewertet.</div>`:""}
+ <div class="qtext ${dropped?"dim":""}">${esc(q.text)}</div>${isChoice(q)?optsHTML(q,a||[],false,"xpick"):inputHTML(q,a||"",false,"exam")}
+ ${isA&&md?`<button class="btn alt" style="margin:4px 0 10px" data-act="xdrop" ${!dropped&&(x.drop||[]).length>=md?"disabled":""}>${dropped?"Abwahl zurücknehmen":`Aufgabe abwählen (${md-(x.drop||[]).length} übrig)`}</button>`:""}
+ <div class="pair" style="margin-top:12px"><button class="btn alt" data-act="xprev" ${x.i?"":"disabled"}>‹ Zurück</button><button class="btn ${x.i+1<x.ids.length?"":"dark"}" data-act="${x.i+1<x.ids.length?"xnext":"askend"}">${x.i+1<x.ids.length?"Weiter ›":"Abgeben"}</button></div>
+ <details style="margin-top:14px" ${S.gridOpen?"open":""} id="ovw"><summary>Aufgabenübersicht</summary>${x.nA?`<div class="meta" style="margin-top:6px">Teil A</div><div class="grid">${x.ids.slice(0,x.nA).map(cell).join("")}</div>`:""}${x.ids.length>x.nA?`<div class="meta" style="margin-top:10px">Teil B</div><div class="grid">${x.ids.slice(x.nA).map((id,j)=>cell(id,j+x.nA)).join("")}</div>`:""}</details>
+ <p class="note">Die Zeit läuft weiter, auch wenn du die App schließt. Bei 0:00 wird automatisch abgegeben.${x.ids.some(id=>BYID[id].type==="free")?" Freie Antworten bewertest du nach der Abgabe selbst mit der Musterlösung.":""}</p></main>`}
+
+function startTick(){tick=setInterval(()=>{const x=S.exam;if(!x)return;const left=Math.round((x.end-Date.now())/1000);const c=document.getElementById("clock"),r=document.getElementById("rest");if(c)c.textContent=fmtTime((Date.now()-x.start)/1000);if(r){r.textContent="noch "+fmtTime(left);r.classList.toggle("low",left<300)}if(left<=0)finishExam()},1000)}
+/* Abgabe: Zeit stoppen. Mit Freitextfragen folgt erst die Selbstbewertung. */
 function finishExam(){
- const x=S.exam;if(!x||x.done)return;const fin=Math.min(Date.now(),x.end);x.done=true;
- let correct=0;for(const id of x.ids){const ok=isRight(BYID[id],x.ans[id]||[]);if(ok)correct++;record(id,ok,fin)}
- x.res={id:String(x.start),date:x.start,part:x.part,ihk:x.ihk,total:x.ids.length,correct,dur:Math.round((fin-x.start)/1000),limit:x.min*60};
+ const x=S.exam;if(!x||x.done)return;x.fin=Math.min(Date.now(),x.end);x.done=true;S.dlg="";
+ const open=x.ids.filter(id=>BYID[id].type==="free"&&answered(BYID[id],x.ans[id]));
+ if(open.length){x.phase="check";store.set(EXKEY,x);return go({view:"selfcheck"})}
+ gradeExam()}
+function gradeExam(){
+ const x=S.exam;x.phase="done";const dropped=x.nA!=null?droppedOf(x):[];x.dropped=dropped;
+ let aC=0,aT=0,bC=0,bT=0;
+ for(const id of x.ids){if(dropped.includes(id))continue;const q=BYID[id],c=credit(q,x.ans[id],x.kp[id]);record(id,c>=0.5,x.fin);
+  if(x.nA==null||inA(x,id)){aC+=c;aT++}else{bC+=c;bT++}}
+ const r2=v=>Math.round(v*100)/100,wA=bT?(aT?50:0):100,wB=aT?(bT?50:0):100;
+ const pts=Math.floor((aT?aC/aT*wA:0)+(bT?bC/bT*wB:0)+1e-9);
+ x.res={id:String(x.start),date:x.start,part:x.part,ihk:x.ihk,total:aT+bT,correct:r2(aC+bC),pts,a:[r2(aC),aT],b:[r2(bC),bT],dur:Math.round((x.fin-x.start)/1000),limit:x.min*60};
  P.exams.unshift(x.res);save();store.del(EXKEY);go({view:"result",dlg:""})}
+function vSelfcheck(){
+ const x=S.exam,list=x.ids.map((id,i)=>[BYID[id],i]).filter(([q])=>q.type==="free"&&answered(q,x.ans[q.id]));
+ return head("Selbstbewertung",`${list.length===1?"1 freie Antwort":list.length+" freie Antworten"} · danach siehst du deine Note`)+`<main class="fade">
+ <p class="note" style="margin-top:0">Vergleiche deine Antwort mit der Musterlösung und hake ehrlich ab, welche Punkte du getroffen hast. Jeder Punkt zählt anteilig.</p>
+ ${list.map(([q,i])=>`<div class="card"><span class="tag">Frage ${i+1}</span><div class="qtext">${esc(q.text)}</div><b>Deine Antwort</b><div class="mine">${esc(x.ans[q.id])}</div><div class="expl"><b>Musterlösung</b><div style="white-space:pre-line">${esc(q.explanation)}</div></div>${kpHTML(q,x.kp[q.id]||[],"skp",false).replace(/data-act="skp"/g,`data-act="skp" data-q="${esc(q.id)}"`)}</div>`).join("")}
+ <button class="btn" data-act="grade">Note berechnen</button></main>`}
+function reviewHTML(q,a,kp){
+ if(isChoice(q))return optsHTML(q,a||[],true,"none")+`<div class="expl">${esc(q.explanation)}</div>`;
+ if(q.type==="numeric")return `<div class="expl">${numSolution(q,a||"")}</div>`;
+ return `<b>Deine Antwort</b><div class="mine">${answered(q,a)?esc(a):"–"}</div><div class="expl"><b>Musterlösung</b><div style="white-space:pre-line">${esc(q.explanation)}</div></div>${kpHTML(q,kp||[],"none",true)}`}
 function vResult(){
- const x=S.exam,r=x.res,p=points(r.correct,r.total),g=gradeOf(p),pass=g[1]<=4;
+ const x=S.exam,r=x.res,p=ptsOf(r),g=gradeOf(p),pass=g[1]<=4,dropped=x.dropped||[];
  return head(r.ihk?"Ergebnis IHK-Test":"Ergebnis Simulation",`${esc(r.part?PARTS[r.part]:"Alle Teile gemischt")} · ${fmtDate(r.date)}`)+`<main class="fade">
- <div class="card stamp"><div class="g ${pass?"":"fail"}">${g[1]}</div><div><div class="big num">${p} Punkte</div><div class="verdict ${pass?"ok":"bad"}">${g[2]} · ${pass?"bestanden":"nicht bestanden"}</div><div class="meta">${r.correct} von ${r.total} richtig · Zeit <span class="num">${fmtTime(r.dur)}</span> von <span class="num">${r.limit/60} min</span></div></div></div>
+ <div class="card stamp"><div class="g ${pass?"":"fail"}">${g[1]}</div><div><div class="big num">${p} Punkte</div><div class="verdict ${pass?"ok":"bad"}">${g[2]} · ${pass?"bestanden":"nicht bestanden"}</div></div></div>
+ <div class="stats" style="margin-bottom:12px">${r.a&&r.a[1]?`<div class="card"><div class="big num" style="font-size:32px">${fmtCredit(r.a[0])}/${r.a[1]}</div><div class="meta">Teil A richtig</div></div>`:""}${r.b&&r.b[1]?`<div class="card"><div class="big num" style="font-size:32px">${fmtCredit(r.b[0])}/${r.b[1]}</div><div class="meta">Teil B Punkte</div></div>`:""}<div class="card"><div class="big num" style="font-size:32px">${fmtTime(r.dur)}</div><div class="meta">gebraucht von ${r.limit/60} min</div></div></div>
  <button class="btn" data-act="closeexam">Fertig</button>
  <h2 style="margin:22px 0 10px">Durchsicht</h2>
- ${x.ids.map((id,i)=>{const q=BYID[id],sel=x.ans[id]||[],ok=isRight(q,sel);return `<details class="card"><summary><span class="${ok?"ok":"bad"}" style="margin-right:8px">${ok?"✓":"✗"}</span> Frage ${i+1}${sel.length?"":" · nicht beantwortet"}</summary><div class="qtext">${esc(q.text)}</div>${optsHTML(q,sel,true,"none")}<div class="expl">${esc(q.explanation)}</div></details>`}).join("")}</main>`}
+ ${x.ids.map((id,i)=>{const q=BYID[id],a=x.ans[id],c=credit(q,a,x.kp[id]),nm=x.nA==null?"Frage "+(i+1):i<x.nA?"A"+(i+1):"B"+(i-x.nA+1);if(dropped.includes(id))return `<details class="card"><summary><span class="meta" style="margin-right:8px">–</span> ${nm} · abgewählt</summary><div class="qtext">${esc(q.text)}</div>${reviewHTML(q,a,x.kp[id])}</details>`;const mark=c>=1?'<span class="ok">✓</span>':c>0?`<span class="num">${Math.round(c*100)} %</span>`:'<span class="bad">✗</span>';return `<details class="card"><summary><span style="margin-right:8px">${mark}</span> ${nm}${answered(q,a)?"":" · nicht beantwortet"}</summary><div class="qtext">${esc(q.text)}</div>${reviewHTML(q,a,x.kp[id])}</details>`}).join("")}</main>`}
+
 
 /* ---------- Fortschritt ---------- */
 function vStats(){
- const m=mastery(QS),ans=QS.filter(q=>st(q.id).a>0).length,ex=P.exams,last5=ex.slice(0,5),avg=last5.length?Math.floor(last5.reduce((s,e)=>s+points(e.correct,e.total),0)/last5.length):null;
+ const m=mastery(QS),ans=QS.filter(q=>st(q.id).a>0).length,ex=P.exams,last5=ex.slice(0,5),avg=last5.length?Math.floor(last5.reduce((s,e)=>s+ptsOf(e),0)/last5.length):null;
  const hist=ex.slice(0,12).reverse();
  return head("Fortschritt","Alles bleibt auf diesem Gerät")+`<main class="fade">
  <div class="stats"><div class="card"><div class="big num">${Math.round(m*100)}%</div><div class="meta">gelernt</div></div><div class="card"><div class="big num">${ans}</div><div class="meta">von ${QS.length} bearbeitet</div></div><div class="card"><div class="big num">${avg===null?"–":gradeOf(avg)[1]}</div><div class="meta">${avg===null?"noch kein Test":"Schnitt, "+avg+" P."}</div></div></div>
- <div class="card" style="margin-top:12px"><h2>Notenverlauf</h2>${hist.length?`<p class="meta" style="margin:4px 0 12px">${hist.length>1?"Letzte "+hist.length+" Tests, älteste oben.":"Dein erster Test."} Die Linie markiert 50 Punkte (bestanden).</p><div class="hist">${hist.map(e=>{const p=points(e.correct,e.total),g=gradeOf(p);return `<span class="meta num">${fmtDate(e.date)}</span><div class="bar"><i class="${g[1]>4?"f":""}" style="width:${p}%"></i></div><b class="num">${p} P. · ${g[1]}</b>`}).join("")}</div>`:`<p class="meta">Noch kein Test geschrieben. Unter „Prüfung“ startest du einen IHK-Test.</p>`}</div>
+ <div class="card" style="margin-top:12px"><h2>Notenverlauf</h2>${hist.length?`<p class="meta" style="margin:4px 0 12px">${hist.length>1?"Letzte "+hist.length+" Tests, älteste oben.":"Dein erster Test."} Die Linie markiert 50 Punkte (bestanden).</p><div class="hist">${hist.map(e=>{const p=ptsOf(e),g=gradeOf(p);return `<span class="meta num">${fmtDate(e.date)}</span><div class="bar"><i class="${g[1]>4?"f":""}" style="width:${p}%"></i></div><b class="num">${p} P. · ${g[1]}</b>`}).join("")}</div>`:`<p class="meta">Noch kein Test geschrieben. Unter „Prüfung“ startest du einen IHK-Test.</p>`}</div>
  <div class="card"><h2>Themen</h2><div style="margin-top:10px">${TOPICS.map(t=>{const l=qOfTopic(t.id),mm=mastery(l);return `<div style="margin-bottom:10px"><div class="row"><span class="grow">${esc(t.title)}</span><span class="meta num">${Math.round(mm*100)} %</span></div><div class="bar"><i style="width:${mm*100}%"></i></div></div>`}).join("")}</div></div>
- <div class="card"><h2>IHK-Notenschlüssel</h2><table style="margin-top:8px"><tr><th>Note</th><th></th><th class="r">Punkte</th></tr>${GRADES.map((g,i)=>`<tr><td><b>${g[1]}</b></td><td>${g[2]}</td><td class="r num">${g[0]} – ${i?GRADES[i-1][0]-1:100}</td></tr>`).join("")}</table><p class="note">Punkte = Anteil richtiger Antworten, abgerundet. Alle Fragen zählen gleich. Die echte Prüfung gewichtet Aufgaben anders.</p></div>
+ <div class="card"><h2>IHK-Notenschlüssel</h2><table style="margin-top:8px"><tr><th>Note</th><th></th><th class="r">Punkte</th></tr>${GRADES.map((g,i)=>`<tr><td><b>${g[1]}</b></td><td>${g[2]}</td><td class="r num">${g[0]} – ${i?GRADES[i-1][0]-1:100}</td></tr>`).join("")}</table><p class="note">Punkte = Anteil richtiger Antworten, abgerundet. Alle Fragen zählen gleich viel, freie Antworten anteilig nach abgehakten Stichpunkten. Die echte Prüfung gewichtet Aufgaben anders.</p></div>
  <div class="card"><h2>Sichern und übertragen</h2><p class="meta">Kopiere den Code und füge ihn auf einem anderen Gerät oder nach dem Neuinstallieren wieder ein.</p><div class="pair" style="margin-top:10px"><button class="btn alt" data-act="export">Code kopieren</button><button class="btn alt" data-act="import">Code einfügen</button></div></div>
  <button class="btn alt" data-act="askreset" style="color:var(--bad)">Fortschritt zurücksetzen</button>
  <p class="note" style="margin-top:16px">Keine offizielle App der IHK oder PAL. Alle Fragen sind selbst formuliert. Fragenkatalog: ${QS.length} Fragen in ${TOPICS.length} Themen.${warnings.length?" "+warnings.length+" Fragen übersprungen.":""}</p></main>`+tabs()}
@@ -268,19 +347,23 @@ app.addEventListener("click",ev=>{
  case"learnwrong":return startLearn("",true);
  case"hidehint":store.set(HINTKEY,1);return render();
  case"qpick":{const z=S.quiz,q=BYID[z.list[z.i]],i=+d.i;if(z.checked)return;z.sel=q.type==="multiple"?(z.sel.includes(i)?z.sel.filter(x=>x!==i):[...z.sel,i]):[i];return render()}
- case"qcheck":{const z=S.quiz,q=BYID[z.list[z.i]],ok=isRight(q,z.sel);z.checked=true;z.done++;if(ok)z.right++;record(q.id,ok);save();return render()}
- case"qnext":{const z=S.quiz;z.i++;z.sel=[];z.checked=false;return go({})}
- case"again":{const t=TOPICS.find(x=>x.title===S.quiz.title);return startLearn(t?t.id:"",S.quiz.title==="Fehler wiederholen")}
+ case"qcheck":{const z=S.quiz,q=BYID[z.list[z.i]];if(!canCheck(q,z))return;z.checked=true;
+  if(q.type!=="free"){const ok=q.type==="numeric"?numRight(q,z.txt):isRight(q,z.sel);z.done++;if(ok)z.right++;record(q.id,ok);save()}return render()}
+ case"qkp":{const z=S.quiz,i=+d.i;z.kp=z.kp.includes(i)?z.kp.filter(v=>v!==i):[...z.kp,i];const y=scrollY;render();scrollTo(0,y);return}
+ case"qnext":{const z=S.quiz,q=BYID[z.list[z.i]];if(q.type==="free"){const ok=credit(q,z.txt||" ",z.kp)>=0.5;z.done++;if(ok)z.right++;record(q.id,ok);save()}z.i++;z.sel=[];z.txt="";z.kp=[];z.checked=false;return go({})}
+ case"again":return startLearn(S.quiz.topic,S.quiz.wrong);
  case"endquiz":return go({view:"home",quiz:null});
  case"set":setup[d.k]=d.k==="part"?d.v:+d.v;return render();
- case"ihk":return startExam(d.p,30,45,true);
- case"sim":return startExam(setup.part,setup.count,setup.min,false);
+ case"start":return startExam(setup.part,setup.min);
+ case"xdrop":{const x=S.exam,id=x.ids[x.i];x.drop=x.drop||[];x.drop=x.drop.includes(id)?x.drop.filter(v=>v!==id):x.drop.length<maxDrop(x)?[...x.drop,id]:x.drop;store.set(EXKEY,x);return render()}
+ case"skp":{const x=S.exam,q=BYID[d.q],i=+d.i,cur=x.kp[q.id]||[];x.kp[q.id]=cur.includes(i)?cur.filter(v=>v!==i):[...cur,i];store.set(EXKEY,x);const y=scrollY;render();scrollTo(0,y);return}
+ case"grade":return gradeExam();
  case"xpick":{const x=S.exam,q=BYID[x.ids[x.i]],i=+d.i,cur=x.ans[q.id]||[];x.ans[q.id]=q.type==="multiple"?(cur.includes(i)?cur.filter(v=>v!==i):[...cur,i]):[i];store.set(EXKEY,x);return render()}
  case"xprev":S.exam.i--;return go({});
  case"xnext":S.exam.i++;return go({});
  case"xgo":S.exam.i=+d.i;return go({});
- case"askend":{const x=S.exam,open=x.ids.filter(id=>!(x.ans[id]||[]).length).length;return dialog("Prüfung abgeben?",open?`${open} Fragen sind noch unbeantwortet und zählen als falsch.`:"Alle Fragen sind beantwortet.",`<button class="btn alt" data-act="closedlg">Weiter bearbeiten</button><button class="btn" data-act="finish">Abgeben</button>`)}
- case"finish":S.dlg="";return finishExam();
+ case"askend":{const x=S.exam,open=x.ids.filter(id=>!(x.drop||[]).includes(id)&&!answered(BYID[id],x.ans[id])).length,md=x.nA!=null?maxDrop(x):0,nd=(x.drop||[]).length;return dialog("Prüfung abgeben?",(open?`${open} Aufgaben sind noch unbeantwortet und zählen als falsch.`:"Alle Aufgaben sind beantwortet.")+(md&&nd<md?` Du hast erst ${nd} von ${md} Aufgaben abgewählt. Dann werden die letzten Aufgaben von Teil A nicht gewertet.`:""),`<button class="btn alt" data-act="closedlg">Weiter bearbeiten</button><button class="btn" data-act="finish">Abgeben</button>`)}
+ case"finish":return finishExam();
  case"closeexam":S.exam=null;return go({view:"home",tab:"pruefung"});
  case"closedlg":S.dlg="";return render();
  case"askreset":return dialog("Fortschritt löschen?","Lernstand und Notenverlauf werden auf diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen.",`<button class="btn alt" data-act="closedlg">Abbrechen</button><button class="btn" style="background:var(--bad);color:#fff" data-act="reset">Löschen</button>`);
@@ -290,11 +373,17 @@ app.addEventListener("click",ev=>{
  case"import":return dialog("Code einfügen","Füge den Sicherungscode ein. Der aktuelle Fortschritt wird ersetzt.<textarea id=\"codein\"></textarea><p class=\"bad\" id=\"imperr\"></p>",`<button class="btn alt" data-act="closedlg">Abbrechen</button><button class="btn" data-act="doimport">Übernehmen</button>`);
  case"doimport":{try{const v=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("codein").value.trim()))));if(!v||typeof v.stats!=="object"||!Array.isArray(v.exams))throw 0;P=v;save();S.dlg="";render()}catch(e){document.getElementById("imperr").textContent="Der Code ist ungültig."}return}
  }});
+app.addEventListener("toggle",ev=>{if(ev.target.id==="ovw")S.gridOpen=ev.target.open},true);
+app.addEventListener("input",ev=>{
+ const f=ev.target.dataset&&ev.target.dataset.field;if(!f)return;
+ if(f==="quiz"){const z=S.quiz;z.txt=ev.target.value;const b=document.getElementById("checkbtn");if(b)b.disabled=!canCheck(BYID[z.list[z.i]],z)}
+ else if(f==="exam"){const x=S.exam;x.ans[x.ids[x.i]]=ev.target.value;store.set(EXKEY,x);const c=document.getElementById("anscount");if(c)c.textContent=answeredCount(x)}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.view==="exam"){if(Date.now()>=S.exam.end)finishExam();else render()}});
 
 /* laufende Prüfung nach Neustart fortsetzen */
 const running=store.get(EXKEY);
-if(running&&!running.done&&running.ids&&running.ids.every(id=>BYID[id])){S.exam=running;S.view="exam";if(Date.now()>=running.end){S.exam.end=running.end;finishExam()}else render()}else render();
+if(running&&running.ids&&running.ids.every(id=>BYID[id])){running.kp=running.kp||{};S.exam=running;
+ if(running.phase==="check"){S.view="selfcheck";render()}else if(!running.done){S.view="exam";if(Date.now()>=running.end)finishExam();else render()}else{store.del(EXKEY);S.exam=null;render()}}else render();
 
 /* Offline-Betrieb, nur wenn die App von einer eigenen Adresse kommt */
 if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")&&window.top===window&&document.querySelector('link[rel=manifest]')){navigator.serviceWorker.register("sw.js").catch(()=>{})}
